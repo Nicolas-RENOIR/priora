@@ -1,0 +1,38 @@
+# Sources publiques d'enrichissement. Seuls ces flux sont téléchargés :
+# aucune donnée de vos scans n'est envoyée à l'extérieur.
+
+kev:
+  # Catalogue CISA des vulnérabilités exploitées connues (JSON officiel)
+  url: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+  page: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+  cache_file: known_exploited_vulnerabilities.json
+  snapshot: data/snapshots/kev.json
+
+epss:
+  # Scores EPSS quotidiens publiés par FIRST (fichier complet, CSV gzip).
+  # Emplacement documenté sur https://www.first.org/epss/data_stats
+  # (l'ancienne adresse epss.cyentia.com redirige vers celle-ci).
+  url: https://epss.empiricalsecurity.com/epss_scores-current.csv.gz
+  page: https://www.first.org/epss/
+  cache_file: epss_scores-current.csv.gz
+  snapshot: data/snapshots/epss_extract.csv.gz
+
+cache:
+  # Durée de vie du cache local avant nouveau téléchargement
+  ttl_hours: 24
+  # Dossier du cache ; vide = ~/.cache/priora (ou variable PRIORA_CACHE_DIR)
+  dir:
+
+network:
+  timeout_seconds: 30
+  # true = ne jamais télécharger (cache puis snapshots embarqués).
+  # Équivalent : variable d'environnement PRIORA_OFFLINE=1
+  offline: false
+
+nvd:
+  # Facultatif, désactivé par défaut. Sert uniquement à compléter un score CVSS
+  # absent de l'export (ex. CSV mappé sans colonne CVSS). Envoie les
+  # identifiants CVE (jamais les hôtes) à l'API publique du NVD.
+  enabled: false
+  url: https://services.nvd.nist.gov/rest/json/cves/2.0
+  # Clé d'API facultative : variable d'environnement NVD_API_KEY

@@ -1,0 +1,23 @@
+# Confidentialité : aucune télémétrie Streamlit.
+[browser]
+gatherUsageStats = false
+
+[server]
+headless = true
+maxUploadSize = 500
+
+[client]
+toolbarMode = "minimal"
+showSidebarNavigation = false
+
+[theme]
+base = "light"
+primaryColor = "#0f4a96"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f6f7f9"
+textColor = "#191919"
+borderColor = "#e3e5e8"
+dataframeHeaderBackgroundColor = "#f6f7f9"
+baseRadius = "0.6rem"
+buttonRadius = "0.6rem"
+showWidgetBorder = true

@@ -1,0 +1,32 @@
+# Politique Priora (enregistrée depuis l'interface)
+rules:
+  urgent:
+    in_kev: true
+  high:
+    cvss_min: 7.0
+    epss_min: 0.1
+    no_cve_severities:
+    - high
+    - critical
+  medium:
+    cvss_min: 7.0
+    epss_min: 0.05
+    no_cve_severities:
+    - medium
+criticality:
+  default: 2
+  bump_at: 3
+  bump_levels: 1
+deadlines_days:
+  urgent: 7.0
+  high: 30.0
+  medium: 90.0
+  low: 180.0
+reference_date: null
+host_score_weights:
+  urgent: 25.0
+  high: 6.0
+  medium: 2.0
+  low: 1.0
+scope:
+  latest_scan_only: true

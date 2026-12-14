@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="Priora {{ version }}">
+<title>{{ t("report.title") }}{% if organization %} — {{ organization }}{% endif %}</title>
+<style>
+  :root {
+    --surface: #ffffff;
+    --surface-2: #f6f7f9;
+    --text: #191919;
+    --text-2: #5c5c5c;
+    --rule: #e3e5e8;
+    --accent: #0f4a96;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0; background: var(--surface); color: var(--text);
+    font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+          Arial, sans-serif;
+  }
+  main { max-width: 1120px; margin: 0 auto; padding: 32px 28px 48px; }
+  header { border-bottom: 2px solid var(--text); padding-bottom: 16px; margin-bottom: 24px; }
+  h1 { font-size: 26px; margin: 0 0 6px; letter-spacing: -0.01em; }
+  h2 { font-size: 18px; margin: 36px 0 4px; padding-top: 4px; }
+  h3 { font-size: 15px; margin: 20px 0 6px; }
+  .meta { color: var(--text-2); font-size: 13px; margin: 0; }
+  .demo { display: inline-block; margin: 0 0 10px; padding: 4px 10px; border-radius: 6px;
+          border: 1px dashed #b45309; background: #fff8eb; color: #7a3e00; font-size: 13px;
+          font-weight: 600; }
+  .note { color: var(--text-2); font-size: 12.5px; margin: 0 0 12px; }
+  p { margin: 8px 0; }
+
+  .kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 16px 0 8px; }
+  .kpi { background: var(--surface-2); border-radius: 8px; padding: 12px 14px; }
+  .kpi .value { font-size: 28px; font-weight: 650; line-height: 1.15;
+                font-variant-numeric: tabular-nums; }
+  .kpi .label { color: var(--text-2); font-size: 12.5px; }
+
+  /* Barres horizontales : marque fine, extrémité arrondie à 4px, ancrée à la ligne de base */
+  .chart { display: grid; grid-template-columns: 92px 1fr 150px; column-gap: 12px;
+           row-gap: 10px; align-items: center; margin-top: 12px; }
+  .chart .name { font-weight: 600; text-align: right; }
+  .chart .track { position: relative; height: 18px; border-left: 1px solid #9a9a9a; }
+  .chart .bar { height: 100%; border-radius: 0 4px 4px 0; min-width: 2px; }
+  .chart .val { position: absolute; top: 0; left: calc(var(--w) + 8px); font-size: 13px;
+                line-height: 18px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .chart .due { color: var(--text-2); font-size: 12.5px; }
+
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; }
+  th { text-align: left; font-weight: 600; color: var(--text-2); font-size: 12px;
+       border-bottom: 1px solid var(--text); padding: 6px 8px; white-space: nowrap; }
+  td { border-bottom: 1px solid var(--rule); padding: 6px 8px; vertical-align: top; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr { break-inside: avoid; page-break-inside: avoid; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px;
+          white-space: nowrap; }
+  td .muted { white-space: nowrap; }
+  .muted { color: var(--text-2); }
+  .reason { font-size: 12.5px; }
+
+  .prio { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .prio i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  .tag { display: inline-block; border: 1px solid var(--text); border-radius: 3px;
+         padding: 0 4px; font-size: 11px; font-weight: 600; }
+
+  .scorebar { display: flex; align-items: center; gap: 8px; }
+  .scorebar span { font-variant-numeric: tabular-nums; min-width: 36px; text-align: right; }
+  .scorebar div { height: 8px; border-radius: 0 4px 4px 0; min-width: 2px; }
+
+  .cmp { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 10px; }
+  .annex { background: var(--surface-2); border-radius: 8px; padding: 4px 20px 16px; }
+  .annex li { margin: 4px 0; }
+  footer { margin-top: 40px; padding-top: 12px; border-top: 1px solid var(--rule);
+           color: var(--text-2); font-size: 12px; }
+
+  @media (max-width: 800px) {
+    .kpis { grid-template-columns: repeat(2, 1fr); }
+    .cmp { grid-template-columns: repeat(2, 1fr); }
+    .chart { grid-template-columns: 80px 1fr; }
+    .chart .due { display: none; }
+  }
+  @media print {
+    @page { size: A4; margin: 14mm 12mm; }
+    body { font-size: 11px; }
+    main { max-width: none; padding: 0; }
+    h2 { break-after: avoid; page-break-after: avoid; }
+    section { break-inside: auto; }
+    .annex, .page-break { break-before: page; page-break-before: always; }
+    .kpi, .annex { border: 1px solid var(--rule); }
+  }
+  @media (forced-colors: active) {
+    .chart .bar, .scorebar div, .prio i { forced-color-adjust: none; border: 1px solid CanvasText; }
+  }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>{{ t("report.title") }}</h1>
+  {% if fictitious %}<p class="demo">{{ t("report.fictitious") }}</p>{% endif %}
+  {% if organization %}<p class="meta">{{ t("report.organization", name=organization) }}</p>{% endif %}
+  <p class="meta">{{ t("report.generated", date=generated, version=version) }} ·
+     {{ t("report.reference_date", date=reference_date) }}</p>
+  {% if scans %}
+  <p class="meta">{{ t("report.sources_scans") }}
+    {% for s in scans %}{{ s.scan_name or s.scan_id }} ({{ fmt_date(s.scan_date) }}, {{ s.scanner }}){% if not loop.last %} · {% endif %}{% endfor %}</p>
+  {% endif %}
+</header>
+
+<section>
+  <h2>{{ t("report.summary") }}</h2>
+  <div class="kpis">
+    <div class="kpi"><div class="value">{{ kpis.hosts }}</div><div class="label">{{ t("report.kpi_hosts") }}</div></div>
+    <div class="kpi"><div class="value">{{ kpis.detections }}</div><div class="label">{{ t("report.kpi_detections") }}</div></div>
+    <div class="kpi"><div class="value">{{ kpis.urgent }}</div><div class="label">{{ t("report.kpi_urgent") }}</div></div>
+    <div class="kpi"><div class="value">{{ kpis.kev }}</div><div class="label">{{ t("report.kpi_kev") }}</div></div>
+    <div class="kpi"><div class="value">{{ kpis.no_cve }}</div><div class="label">{{ t("report.kpi_no_cve") }}</div></div>
+  </div>
+  {% if kpis.detections %}
+  <p>{{ t("report.summary_text", detections=kpis.detections, findings=kpis.findings, cves=kpis.cves,
+          hosts=kpis.hosts, kev=kpis.kev, urgent=kpis.urgent, urgent_days=urgent_days) }}</p>
+  {% else %}
+  <p>{{ t("report.empty") }}</p>
+  {% endif %}
+  {% if out_of_scope %}<p class="note">{{ t("report.out_of_scope", n=out_of_scope) }}</p>{% endif %}
+</section>
+
+<section>
+  <h2>{{ t("report.distribution") }}</h2>
+  <p class="note">{{ t("report.distribution_note") }}</p>
+  <div class="chart" role="img" aria-label="{{ t('report.chart_label') }}">
+    {% for d in distribution %}
+    <div class="name"><span class="prio"><i style="background: {{ d.color }}"></i>{{ d.label }}</span></div>
+    <div class="track" title="{{ d.label }} : {{ d.count }} ({{ '%.0f'|format(d.pct) }} %)">
+      <div class="bar" style="width: {{ '%.2f'|format(d.width * 0.82) }}%; background: {{ d.color }}"></div>
+      <span class="val" style="--w: {{ '%.2f'|format(d.width * 0.82) }}%">{{ d.count }} <span class="muted">({{ '%.0f'|format(d.pct) }} %)</span></span>
+    </div>
+    <div class="due">{{ t("report.days", n=d.days) }} · {{ t("report.due_by", date=d.due) }}</div>
+    {% endfor %}
+  </div>
+  <table>
+    <thead><tr><th>{{ t("col.priority") }}</th><th class="num">{{ t("col.count") }}</th>
+      <th class="num">{{ t("col.share") }}</th><th class="num">{{ t("col.deadline") }}</th>
+      <th>{{ t("col.due_date") }}</th></tr></thead>
+    <tbody>
+    {% for d in distribution %}
+      <tr><td><span class="prio"><i style="background: {{ d.color }}"></i>{{ d.label }}</span></td>
+        <td class="num">{{ d.count }}</td><td class="num">{{ '%.0f'|format(d.pct) }} %</td>
+        <td class="num">{{ t("report.days", n=d.days) }}</td><td>{{ d.due }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+{% if comparison %}
+<section>
+  <h2>{{ t("report.comparison") }}</h2>
+  <p class="note">{{ t("report.comparison_note", baseline=comparison.baseline, baseline_date=comparison.baseline_date,
+                       current=comparison.current, current_date=comparison.current_date) }}</p>
+  <div class="cmp">
+    {% for c in comparison.summary %}
+    <div class="kpi"><div class="value">{{ c.count }}</div><div class="label">{{ c.label }}</div></div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section>
+  <h2>{{ t("report.top_hosts") }}</h2>
+  <p class="note">{{ t("report.top_hosts_note") }}</p>
+  <table>
+    <thead><tr>
+      <th class="num">{{ t("col.rank") }}</th><th>{{ t("col.host") }}</th><th>{{ t("col.role") }}</th>
+      <th class="num">{{ t("col.criticality") }}</th><th style="width: 22%">{{ t("col.score") }}</th>
+      <th>{{ t("col.max_priority") }}</th><th class="num">{{ t("col.urgent") }}</th>
+      <th class="num">{{ t("col.high") }}</th><th class="num">{{ t("col.medium") }}</th>
+      <th class="num">{{ t("col.low") }}</th><th class="num">{{ t("col.n_kev") }}</th>
+    </tr></thead>
+    <tbody>
+    {% for h in hosts %}
+      <tr>
+        <td class="num">{{ h.rank }}</td>
+        <td><span class="mono">{{ h.host }}</span>{% if h.hostname %}<br><span class="muted">{{ h.hostname }}</span>{% endif %}</td>
+        <td>{{ h.role or "–" }}</td>
+        <td class="num">{{ h.criticality }}{% if not h.in_inventory %}*{% endif %}</td>
+        <td><div class="scorebar"><span>{{ '%.0f'|format(h.score) }}</span>
+          <div style="width: {{ '%.1f'|format(h.bar * 0.75) }}%; background: {{ h.color }}" title="{{ h.host }} : {{ '%.0f'|format(h.score) }}"></div></div></td>
+        <td><span class="prio"><i style="background: {{ h.color }}"></i>{{ h.max_priority }}</span></td>
+        <td class="num">{{ h.urgent }}</td><td class="num">{{ h.high }}</td>
+        <td class="num">{{ h.medium }}</td><td class="num">{{ h.low }}</td><td class="num">{{ h.n_kev }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>{{ t("report.top_vulns") }}</h2>
+  <p class="note">{{ t("report.top_vulns_note") }}</p>
+  <table>
+    <thead><tr>
+      <th>{{ t("col.priority") }}</th><th>{{ t("col.cve") }}</th><th>{{ t("col.title") }}</th>
+      <th class="num">{{ t("col.n_hosts") }}</th><th class="num">{{ t("col.cvss") }}</th>
+      <th class="num">{{ t("col.epss") }}</th><th>{{ t("col.in_kev") }}</th><th>{{ t("col.reason") }}</th>
+    </tr></thead>
+    <tbody>
+    {% for v in vulns %}
+      <tr>
+        <td><span class="prio"><i style="background: {{ v.color }}"></i>{{ v.priority }}</span></td>
+        <td class="mono">{{ v.cve or "–" }}</td>
+        <td>{{ v.title }}</td>
+        <td class="num">{{ v.n_hosts }}</td>
+        <td class="num">{{ fmt_num(v.cvss) }}</td>
+        <td class="num">{{ v.epss_txt }}</td>
+        <td>{% if v.in_kev %}<span class="tag">KEV</span>{% endif %}</td>
+        <td class="reason">{{ v.reason }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<section class="page-break">
+  <h2>{{ t("report.urgent_actions") }}</h2>
+  <p class="note">{{ t("report.urgent_actions_note") }}</p>
+  {% if urgent %}
+  <table>
+    <thead><tr>
+      <th>{{ t("col.due_date") }}</th><th>{{ t("col.host") }}</th><th>{{ t("col.title") }}</th>
+      <th>{{ t("col.ports") }}</th><th>{{ t("col.reason") }}</th>
+    </tr></thead>
+    <tbody>
+    {% for d in urgent %}
+      <tr>
+        <td>{{ fmt_date(d.due_date) }}</td>
+        <td><span class="mono">{{ d.host }}</span>{% if d.hostname %}<br><span class="muted">{{ d.hostname }}</span>{% endif %}</td>
+        <td>{{ d.title }}</td>
+        <td class="mono">{{ d.ports or "–" }}</td>
+        <td class="reason">{{ d.reason }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% if urgent_more %}<p class="note">{{ t("report.urgent_actions_more", n=urgent_more) }}</p>{% endif %}
+  {% else %}
+  <p>{{ t("report.no_urgent") }}</p>
+  {% endif %}
+</section>
+
+<section class="annex">
+  <h2>{{ t("report.annex") }}</h2>
+  <p>{{ t("report.rule_intro") }}</p>
+  <ol>
+    <li>{{ annex.urgent }}</li>
+    <li>{{ annex.high }}</li>
+    <li>{{ annex.medium }}</li>
+    <li>{{ t("report.rule_low") }}</li>
+  </ol>
+  <ul>
+    <li>{{ t("report.rule_detection") }}</li>
+    <li>{{ annex.criticality }}</li>
+    <li>{{ t("report.rule_no_cve") }}</li>
+    <li>{{ annex.scope }}</li>
+  </ul>
+  <h3>{{ t("report.deadlines") }}</h3>
+  <table>
+    <thead><tr><th>{{ t("col.priority") }}</th><th class="num">{{ t("col.deadline") }}</th>
+      <th>{{ t("col.due_date") }}</th><th class="num">{{ t("report.weights") }}</th></tr></thead>
+    <tbody>
+    {% for d in distribution %}
+      <tr><td><span class="prio"><i style="background: {{ d.color }}"></i>{{ d.label }}</span></td>
+        <td class="num">{{ t("report.days", n=d.days) }}</td><td>{{ d.due }}</td>
+        <td class="num">{{ '%g'|format(annex.weights[loop.index0].weight) }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <p class="note">{{ t("report.reference_date", date=reference_date) }}</p>
+  <h3>{{ t("report.data_sources") }}</h3>
+  <ul>
+    {% for f in feeds %}<li>{{ f }}</li>{% endfor %}
+    <li>{{ t("feeds.kev_citation") }}</li>
+    <li>{{ t("feeds.epss_citation") }}</li>
+  </ul>
+  <h3>{{ t("report.limits") }}</h3>
+  <p>{{ t("report.limits_text") }}</p>
+</section>
+
+<footer>{{ t("report.footer") }} · {{ t("report.generated", date=generated, version=version) }}</footer>
+</main>
+</body>
+</html>

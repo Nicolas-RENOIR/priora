@@ -1,0 +1,39 @@
+# Vérifications à chaque envoi et à chaque pull request : style (ruff) et tests (pytest).
+# Les tests n'accèdent jamais au réseau (PRIORA_OFFLINE=1, copies KEV/EPSS embarquées).
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PRIORA_OFFLINE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Installer
+        run: pip install ".[dev]"
+      - name: Style (ruff)
+        run: ruff check .
+      - name: Tests (pytest)
+        run: pytest
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Construire l'image
+        run: docker build -t priora:ci .
+      - name: Tests dans l'image
+        run: docker run --rm -e PRIORA_OFFLINE=1 priora:ci python -m pytest -p no:cacheprovider

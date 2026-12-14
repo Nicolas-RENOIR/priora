@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="Priora 0.1.0">
+<title>Rapport de priorisation des vulnérabilités — Ardoise Logistique (exemple fictif)</title>
+<style>
+  :root {
+    --surface: #ffffff;
+    --surface-2: #f6f7f9;
+    --text: #191919;
+    --text-2: #5c5c5c;
+    --rule: #e3e5e8;
+    --accent: #0f4a96;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0; background: var(--surface); color: var(--text);
+    font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+          Arial, sans-serif;
+  }
+  main { max-width: 1120px; margin: 0 auto; padding: 32px 28px 48px; }
+  header { border-bottom: 2px solid var(--text); padding-bottom: 16px; margin-bottom: 24px; }
+  h1 { font-size: 26px; margin: 0 0 6px; letter-spacing: -0.01em; }
+  h2 { font-size: 18px; margin: 36px 0 4px; padding-top: 4px; }
+  h3 { font-size: 15px; margin: 20px 0 6px; }
+  .meta { color: var(--text-2); font-size: 13px; margin: 0; }
+  .demo { display: inline-block; margin: 0 0 10px; padding: 4px 10px; border-radius: 6px;
+          border: 1px dashed #b45309; background: #fff8eb; color: #7a3e00; font-size: 13px;
+          font-weight: 600; }
+  .note { color: var(--text-2); font-size: 12.5px; margin: 0 0 12px; }
+  p { margin: 8px 0; }
+
+  .kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 16px 0 8px; }
+  .kpi { background: var(--surface-2); border-radius: 8px; padding: 12px 14px; }
+  .kpi .value { font-size: 28px; font-weight: 650; line-height: 1.15;
+                font-variant-numeric: tabular-nums; }
+  .kpi .label { color: var(--text-2); font-size: 12.5px; }
+
+  /* Barres horizontales : marque fine, extrémité arrondie à 4px, ancrée à la ligne de base */
+  .chart { display: grid; grid-template-columns: 92px 1fr 150px; column-gap: 12px;
+           row-gap: 10px; align-items: center; margin-top: 12px; }
+  .chart .name { font-weight: 600; text-align: right; }
+  .chart .track { position: relative; height: 18px; border-left: 1px solid #9a9a9a; }
+  .chart .bar { height: 100%; border-radius: 0 4px 4px 0; min-width: 2px; }
+  .chart .val { position: absolute; top: 0; left: calc(var(--w) + 8px); font-size: 13px;
+                line-height: 18px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .chart .due { color: var(--text-2); font-size: 12.5px; }
+
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; }
+  th { text-align: left; font-weight: 600; color: var(--text-2); font-size: 12px;
+       border-bottom: 1px solid var(--text); padding: 6px 8px; white-space: nowrap; }
+  td { border-bottom: 1px solid var(--rule); padding: 6px 8px; vertical-align: top; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr { break-inside: avoid; page-break-inside: avoid; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px;
+          white-space: nowrap; }
+  td .muted { white-space: nowrap; }
+  .muted { color: var(--text-2); }
+  .reason { font-size: 12.5px; }
+
+  .prio { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .prio i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  .tag { display: inline-block; border: 1px solid var(--text); border-radius: 3px;
+         padding: 0 4px; font-size: 11px; font-weight: 600; }
+
+  .scorebar { display: flex; align-items: center; gap: 8px; }
+  .scorebar span { font-variant-numeric: tabular-nums; min-width: 36px; text-align: right; }
+  .scorebar div { height: 8px; border-radius: 0 4px 4px 0; min-width: 2px; }
+
+  .cmp { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 10px; }
+  .annex { background: var(--surface-2); border-radius: 8px; padding: 4px 20px 16px; }
+  .annex li { margin: 4px 0; }
+  footer { margin-top: 40px; padding-top: 12px; border-top: 1px solid var(--rule);
+           color: var(--text-2); font-size: 12px; }
+
+  @media (max-width: 800px) {
+    .kpis { grid-template-columns: repeat(2, 1fr); }
+    .cmp { grid-template-columns: repeat(2, 1fr); }
+    .chart { grid-template-columns: 80px 1fr; }
+    .chart .due { display: none; }
+  }
+  @media print {
+    @page { size: A4; margin: 14mm 12mm; }
+    body { font-size: 11px; }
+    main { max-width: none; padding: 0; }
+    h2 { break-after: avoid; page-break-after: avoid; }
+    section { break-inside: auto; }
+    .annex, .page-break { break-before: page; page-break-before: always; }
+    .kpi, .annex { border: 1px solid var(--rule); }
+  }
+  @media (forced-colors: active) {
+    .chart .bar, .scorebar div, .prio i { forced-color-adjust: none; border: 1px solid CanvasText; }
+  }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Rapport de priorisation des vulnérabilités</h1>
+<p class="demo">Exemple fictif : toutes les données de ce rapport sont inventées, à des fins de démonstration.</p><p class="meta">Périmètre : Ardoise Logistique (exemple fictif)</p>  <p class="meta">Généré le 11/12/2026 14:02 par Priora 0.1.0 ·
+     Date de référence des délais : 11/12/2026</p>
+  <p class="meta">Scans priorisés :
+Ardoise - Scan mensuel octobre 2026 (14/10/2026, openvas) · Ardoise - Scan mensuel novembre 2026 (18/11/2026, openvas) · Sonde (exemple de CSV mappé) (20/11/2026, sonde)</p>
+</header>
+
+<section>
+  <h2>Résumé</h2>
+  <div class="kpis">
+    <div class="kpi"><div class="value">22</div><div class="label">Hôtes</div></div>
+    <div class="kpi"><div class="value">161</div><div class="label">Détections</div></div>
+    <div class="kpi"><div class="value">44</div><div class="label">Urgentes</div></div>
+    <div class="kpi"><div class="value">34</div><div class="label">CVE dans KEV</div></div>
+    <div class="kpi"><div class="value">61</div><div class="label">Sans CVE</div></div>
+  </div>
+  <p>161 détections (490 couples hôte/CVE, 184 CVE distinctes) sur 22 hôtes. 34 CVE figurent au catalogue CISA KEV (exploitation avérée). 44 détections sont à traiter sous 7 jours.</p>
+<p class="note">160 détections de scans plus anciens ne sont pas priorisées (elles servent à la comparaison).</p></section>
+
+<section>
+  <h2>Répartition par priorité</h2>
+  <p class="note">Nombre de détections par priorité finale (criticité de l&#39;hôte incluse). Une détection à plusieurs CVE compte une fois.</p>
+  <div class="chart" role="img" aria-label="Graphique : nombre de détections par priorité">
+    <div class="name"><span class="prio"><i style="background: #a61b1b"></i>Urgente</span></div>
+    <div class="track" title="Urgente : 44 (27 %)">
+      <div class="bar" style="width: 70.75%; background: #a61b1b"></div>
+      <span class="val" style="--w: 70.75%">44 <span class="muted">(27 %)</span></span>
+    </div>
+    <div class="due">7 j · avant le 18/12/2026</div>
+    <div class="name"><span class="prio"><i style="background: #dd5b0b"></i>Haute</span></div>
+    <div class="track" title="Haute : 51 (32 %)">
+      <div class="bar" style="width: 82.00%; background: #dd5b0b"></div>
+      <span class="val" style="--w: 82.00%">51 <span class="muted">(32 %)</span></span>
+    </div>
+    <div class="due">30 j · avant le 10/01/2027</div>
+    <div class="name"><span class="prio"><i style="background: #e6ab02"></i>Moyenne</span></div>
+    <div class="track" title="Moyenne : 48 (30 %)">
+      <div class="bar" style="width: 77.18%; background: #e6ab02"></div>
+      <span class="val" style="--w: 77.18%">48 <span class="muted">(30 %)</span></span>
+    </div>
+    <div class="due">90 j · avant le 11/03/2027</div>
+    <div class="name"><span class="prio"><i style="background: #3b7ddd"></i>Faible</span></div>
+    <div class="track" title="Faible : 18 (11 %)">
+      <div class="bar" style="width: 28.94%; background: #3b7ddd"></div>
+      <span class="val" style="--w: 28.94%">18 <span class="muted">(11 %)</span></span>
+    </div>
+    <div class="due">180 j · avant le 09/06/2027</div>
+  </div>
+  <table>
+    <thead><tr><th>Priorité</th><th class="num">Détections</th>
+      <th class="num">Part</th><th class="num">Délai cible</th>
+      <th>Échéance</th></tr></thead>
+    <tbody>
+      <tr><td><span class="prio"><i style="background: #a61b1b"></i>Urgente</span></td>
+        <td class="num">44</td><td class="num">27 %</td>
+        <td class="num">7 j</td><td>18/12/2026</td></tr>
+      <tr><td><span class="prio"><i style="background: #dd5b0b"></i>Haute</span></td>
+        <td class="num">51</td><td class="num">32 %</td>
+        <td class="num">30 j</td><td>10/01/2027</td></tr>
+      <tr><td><span class="prio"><i style="background: #e6ab02"></i>Moyenne</span></td>
+        <td class="num">48</td><td class="num">30 %</td>
+        <td class="num">90 j</td><td>11/03/2027</td></tr>
+      <tr><td><span class="prio"><i style="background: #3b7ddd"></i>Faible</span></td>
+        <td class="num">18</td><td class="num">11 %</td>
+        <td class="num">180 j</td><td>09/06/2027</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Évolution depuis le scan précédent</h2>
+  <p class="note">Comparaison de « Ardoise - Scan mensuel octobre 2026 » (14/10/2026) avec « Ardoise - Scan mensuel novembre 2026 » (18/11/2026).</p>
+  <div class="cmp">
+    <div class="kpi"><div class="value">20</div><div class="label">Nouvelle</div></div>
+    <div class="kpi"><div class="value">460</div><div class="label">Persistante</div></div>
+    <div class="kpi"><div class="value">210</div><div class="label">Corrigée</div></div>
+    <div class="kpi"><div class="value">6</div><div class="label">Hôte non rescanné</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>Hôtes les plus exposés</h2>
+  <p class="note">Score = somme des poids des priorités intrinsèques de chaque détection × criticité de l&#39;hôte. * : hôte absent de l&#39;inventaire (criticité par défaut).</p>
+  <table>
+    <thead><tr>
+      <th class="num">Rang</th><th>Hôte</th><th>Rôle</th>
+      <th class="num">Criticité</th><th style="width: 22%">Score</th>
+      <th>Priorité max</th><th class="num">Urgentes</th>
+      <th class="num">Hautes</th><th class="num">Moyennes</th>
+      <th class="num">Faibles</th><th class="num">Nb KEV</th>
+    </tr></thead>
+    <tbody>
+      <tr>
+        <td class="num">1</td>
+        <td><span class="mono">198.51.100.11</span><br><span class="muted">ard-db-01.ardoise.example</span></td>
+        <td>Base de données</td>
+        <td class="num">3</td>
+        <td><div class="scorebar"><span>327</span>
+          <div style="width: 75.0%; background: #a61b1b" title="198.51.100.11 : 327"></div></div></td>
+        <td><span class="prio"><i style="background: #a61b1b"></i>Urgente</span></td>
+        <td class="num">7</td><td class="num">4</td>
+        <td class="num">2</td><td class="num">0</td><td class="num">3</td>
+      </tr>
+      <tr>
+        <td class="num">2</td>
+        <td><span class="mono">192.0.2.20</span><br><span class="muted">ard-web-01.ardoise.example</span></td>
+        <td>Site web public</td>
+        <td class="num">2</td>
+        <td><div class="scorebar"><span>260</span>
+          <div style="width: 59.6%; background: #a61b1b" title="192.0.2.20 : 260"></div></div></td>
+        <td><span class="prio"><i style="background: #a61b1b"></i>Urgente</span></td>
+        <td class="num">3</td><td class="num">6</td>
+        <td class="num">9</td><td class="num">1</td><td class="num">2</td>
+      </tr>
+      <tr>
+        <td class="num">3</td>
+        <td><span class="mono">192.0.2.21</span><br><span class="muted">ard-web-02.ardoise.example</span></td>
+        <td>Site web e-commerce (Windows)</td>
+        <td class="num">3</td>
+        <td><div class="scorebar"><span>213</span>
+          <div style="width: 48.9%; background: #a61b1b" title="192.0.2.21 : 213"></div></div></td>
+        <td><span class="prio"><i style="background: #a61b1b"></i>Urgente</span></td>
+        <td class="num">4</td><td class="num">4</td>
+        <td class="num">1</td><td class="num">0</td><td class="num">2</td>
+      </tr>
+      <tr>
+        <td class="num">4</td>
+        <td><span class="mono">192.0.2.10</span><br><span class="muted">ard-fw-01.ardoise.example</span></td>
+        <td>Pare-feu périmétrique</td>
+        <td class="num">3</td>
+        <td><div class="scorebar"><span>183</span>
+          <div style="width: 42.0%; background: #a61b1b" title="192.0.2.10 : 183"></div></div></td>
+        <td><span class="prio"><i style="background: #a61b1b"></i>Urgente</span></td>
+        <td class="num">3</td><td class="num">2</td>
+        <td class="num">1</td><td class="num">0</td><td class="num">2</td>
+      </tr>
+      <tr>
+        <td class="num">5</td>
+        <td><span class="mono">192.0.2.11</span><br><span class="muted">ard-vpn-01.ardoise.example</span></td>
+        <td>Passerelle VPN</td>
+        <td class="num">3</td>
+        <td><div class="scorebar"><span>171</span>
+          <div style="width: 39.2%; background: #a61b1b" title="192.0.2.11 : 171"></div></div></td>
+        <td><span class="prio"><i style="background: #a61b1b"></i>Urgente</span></td>
+        <td class="num">2</td><td class="num">3</td>
+        <td class="num">1</td><td class="num">0</td><td class="num">2</td>
+      </tr>
+      <tr>
+        <td class="num">6</td>
+        <td><span class="mono">198.51.100.6</span><br><span class="muted">ard-dc-02.ardoise.example</span></td>
+        <td>Contrôleur de domaine</td>
+        <td class="num">3</td>
+        <td><div class="scorebar"><span>159</span>
+          <div style="width: 36.5%; background: #a61b1b" title="198.51.100.6 : 159"></div></div></td>
+        <td><span class="prio"><i style="background: #a61b1b"></i>Urgente</span></td>
+        <td class="num">2</td><td class="num">1</td>
+        <td class="num">1</td><td class="num">0</td><td class="num">3</td>
+      </tr>
+      <tr>
+        <td class="num">7</td>
+        <td><span class="mono">198.51.100.10</span><br><span class="muted">ard-erp-01.ardoise.example</span></td>
+        <td>ERP (Tomcat / Java)</td>
+        <td class="num">3</td>
+        <td><div class="scorebar"><span>159</span>
+          <div style="width: 36.5%; background: #a61b1b" title="198.51.100.10 : 159"></div></div></td>
+        <td><span class="prio"><i style="background: #a61b1b"></i>Urgente</span></td>
+        <td class="num">4</td><td class="num">4</td>
+        <td class="num">2</td><td class="num">0</td><td class="num">1</td>
+      </tr>
+      <tr>
+        <td class="num">8</td>
+        <td><span class="mono">192.0.2.25</span><br><span class="muted">ard-mail-01.ardoise.example</span></td>
+        <td>Messagerie Exchange</td>
+        <td class="num">3</td>
+        <td><div class="scorebar"><span>132</span>
+          <div style="width: 30.3%; background: #a61b1b" title="192.0.2.25 : 132"></div></div></td>
+        <td><span class="prio"><i style="background: #a61b1b"></i>Urgente</span></td>
+        <td class="num">3</td><td class="num">3</td>
+        <td class="num">1</td><td class="num">0</td><td class="num">2</td>
+      </tr>
+      <tr>
+        <td class="num">9</td>
+        <td><span class="mono">198.51.100.61</span><br><span class="muted">ard-legacy-01.ardoise.example</span></td>
+        <td>Application historique (Windows 2008)</td>
+        <td class="num">1</td>
+        <td><div class="scorebar"><span>119</span>
+          <div style="width: 27.3%; background: #a61b1b" title="198.51.100.61 : 119"></div></div></td>
+        <td><span class="prio"><i style="background: #a61b1b"></i>Urgente</span></td>
+        <td class="num">4</td><td class="num">2</td>
+        <td class="num">3</td><td class="num">1</td><td class="num">9</td>
+      </tr>
+      <tr>
+        <td class="num">10</td>
+        <td><span class="mono">198.51.100.30</span><br><span class="muted">ard-wiki-01.ardoise.example</span></td>
+        <td>Wiki interne</td>
+        <td class="num">2</td>
+        <td><div class="scorebar"><span>110</span>
+          <div style="width: 25.2%; background: #a61b1b" title="198.51.100.30 : 110"></div></div></td>
+        <td><span class="prio"><i style="background: #a61b1b"></i>Urgente</span></td>
+        <td class="num">2</td><td class="num">0</td>
+        <td class="num">2</td><td class="num">1</td><td class="num">3</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Vulnérabilités les plus importantes</h2>
+  <p class="note">Regroupées par CVE (ou par contrôle du scanner sans CVE), tous hôtes confondus.</p>
+  <table>
+    <thead><tr>
+      <th>Priorité</th><th>CVE</th><th>Vulnérabilité</th>
+      <th class="num">Hôtes</th><th class="num">CVSS</th>
+      <th class="num">EPSS</th><th>KEV</th><th>Raison</th>
+    </tr></thead>
+    <tbody>
+      <tr>
+        <td><span class="prio"><i style="background: #a61b1b"></i>Urgente</span></td>
+        <td class="mono">CVE-2021-1675</td>
+        <td>Microsoft Windows Print Spooler RCE Vulnerability (PrintNightmare)</td>
+        <td class="num">3</td>
+        <td class="num">8.8</td>
+        <td class="num">0.85</td>
+        <td><span class="tag">KEV</span></td>
+        <td class="reason">dans KEV (ajoutée le 2021-11-03), utilisée par des rançongiciels</td>
+      </tr>
+      <tr>
+        <td><span class="prio"><i style="background: #a61b1b"></i>Urgente</span></td>
+        <td class="mono">CVE-2014-0160</td>
+        <td>OpenSSL Heartbeat Information Disclosure (Heartbleed)</td>
+        <td class="num">2</td>
+        <td class="num">7.5</td>
+        <td class="num">&gt;0.99</td>
+        <td><span class="tag">KEV</span></td>
+        <td class="reason">dans KEV (ajoutée le 2022-05-04)</td>
+      </tr>
+      <tr>
+        <td><span class="prio"><i style="background: #a61b1b"></i>Urgente</span></td>
+        <td class="mono">CVE-2024-38475</td>
+        <td>Apache HTTP Server &lt; 2.4.60 Multiple Vulnerabilities</td>
+        <td class="num">2</td>
+        <td class="num">9.1</td>
+        <td class="num">&gt;0.99</td>
+        <td><span class="tag">KEV</span></td>
+        <td class="reason">dans KEV (ajoutée le 2025-05-01)</td>
+      </tr>
+      <tr>
+        <td><span class="prio"><i style="background: #a61b1b"></i>Urgente</span></td>
+        <td class="mono">CVE-2021-34527</td>
+        <td>Microsoft Windows Print Spooler RCE Vulnerability (PrintNightmare)</td>
+        <td class="num">2</td>
+        <td class="num">8.8</td>
+        <td class="num">&gt;0.99</td>
+        <td><span class="tag">KEV</span></td>
+        <td class="reason">dans KEV (ajoutée le 2021-11-03), utilisée par des rançongiciels</td>
+      </tr>
+      <tr>
+        <td><span class="prio"><i style="background: #a61b1b"></i>Urgente</span></td>
+        <td class="mono">CVE-2020-11023</td>
+        <td>jQuery &lt; 3.5.0 Multiple XSS Vulnerabilities</td>
+        <td class="num">2</td>
+        <td class="num">6.1</td>
+        <td class="num">0.85</td>
+        <td><span class="tag">KEV</span></td>
+        <td class="reason">dans KEV (ajoutée le 2025-01-23)</td>
+      </tr>
+      <tr>
+        <td><span class="prio"><i style="background: #a61b1b"></i>Urgente</span></td>
+        <td class="mono">CVE-2023-22527</td>
+        <td>Atlassian Confluence Multiple Critical Vulnerabilities (2023)</td>
+        <td class="num">1</td>
+        <td class="num">10.0</td>
+        <td class="num">&gt;0.99</td>
+        <td><span class="tag">KEV</span></td>
+        <td class="reason">dans KEV (ajoutée le 2024-01-24), utilisée par des rançongiciels</td>
+      </tr>
+      <tr>
+        <td><span class="prio"><i style="background: #a61b1b"></i>Urgente</span></td>
+        <td class="mono">CVE-2015-1635</td>
+        <td>Microsoft IIS HTTP.sys RCE Vulnerability (MS15-034)</td>
+        <td class="num">1</td>
+        <td class="num">10.0</td>
+        <td class="num">&gt;0.99</td>
+        <td><span class="tag">KEV</span></td>
+        <td class="reason">dans KEV (ajoutée le 2022-02-10)</td>
+      </tr>
+      <tr>
+        <td><span class="prio"><i style="background: #a61b1b"></i>Urgente</span></td>
+        <td class="mono">CVE-2018-13379</td>
+        <td>Fortinet FortiOS SSL VPN Path Traversal Vulnerability</td>
+        <td class="num">1</td>
+        <td class="num">9.8</td>
+        <td class="num">&gt;0.99</td>
+        <td><span class="tag">KEV</span></td>
+        <td class="reason">dans KEV (ajoutée le 2021-11-03), utilisée par des rançongiciels</td>
+      </tr>
+      <tr>
+        <td><span class="prio"><i style="background: #a61b1b"></i>Urgente</span></td>
+        <td class="mono">CVE-2019-0708</td>
+        <td>Microsoft Windows Remote Desktop Services RCE (BlueKeep)</td>
+        <td class="num">1</td>
+        <td class="num">9.8</td>
+        <td class="num">&gt;0.99</td>
+        <td><span class="tag">KEV</span></td>
+        <td class="reason">dans KEV (ajoutée le 2021-11-03), utilisée par des rançongiciels</td>
+      </tr>
+      <tr>
+        <td><span class="prio"><i style="background: #a61b1b"></i>Urgente</span></td>
+        <td class="mono">CVE-2024-23897</td>
+        <td>Jenkins &lt; 2.442, LTS &lt; 2.426.3 Arbitrary File Read Vulnerability</td>
+        <td class="num">1</td>
+        <td class="num">9.8</td>
+        <td class="num">&gt;0.99</td>
+        <td><span class="tag">KEV</span></td>
+        <td class="reason">dans KEV (ajoutée le 2024-08-19), utilisée par des rançongiciels</td>
+      </tr>
+      <tr>
+        <td><span class="prio"><i style="background: #a61b1b"></i>Urgente</span></td>
+        <td class="mono">CVE-2023-4966</td>
+        <td>Citrix NetScaler ADC/Gateway Information Disclosure (Citrix Bleed)</td>
+        <td class="num">1</td>
+        <td class="num">9.4</td>
+        <td class="num">&gt;0.99</td>
+        <td><span class="tag">KEV</span></td>
+        <td class="reason">dans KEV (ajoutée le 2023-10-18), utilisée par des rançongiciels</td>
+      </tr>
+      <tr>
+        <td><span class="prio"><i style="background: #a61b1b"></i>Urgente</span></td>
+        <td class="mono">CVE-2023-44487</td>
+        <td>HTTP/2 Rapid Reset DoS Vulnerability</td>
+        <td class="num">1</td>
+        <td class="num">7.5</td>
+        <td class="num">&gt;0.99</td>
+        <td><span class="tag">KEV</span></td>
+        <td class="reason">dans KEV (ajoutée le 2023-10-10)</td>
+      </tr>
+      <tr>
+        <td><span class="prio"><i style="background: #a61b1b"></i>Urgente</span></td>
+        <td class="mono">CVE-2023-22515</td>
+        <td>Atlassian Confluence Multiple Critical Vulnerabilities (2023)</td>
+        <td class="num">1</td>
+        <td class="num">10.0</td>
+        <td class="num">&gt;0.99</td>
+        <td><span class="tag">KEV</span></td>
+        <td class="reason">dans KEV (ajoutée le 2023-10-05), utilisée par des rançongiciels</td>
+      </tr>
+      <tr>
+        <td><span class="prio"><i style="background: #a61b1b"></i>Urgente</span></td>
+        <td class="mono">CVE-2023-46604</td>
+        <td>Apache ActiveMQ OpenWire RCE Vulnerability</td>
+        <td class="num">1</td>
+        <td class="num">10.0</td>
+        <td class="num">&gt;0.99</td>
+        <td><span class="tag">KEV</span></td>
+        <td class="reason">dans KEV (ajoutée le 2023-11-02), utilisée par des rançongiciels</td>
+      </tr>
+      <tr>
+        <td><span class="prio"><i style="background: #a61b1b"></i>Urgente</span></td>
+        <td class="mono">CVE-2024-4577</td>
+        <td>PHP &lt; 8.1.29, 8.2.x &lt; 8.2.20, 8.3.x &lt; 8.3.8 Argument Injection (CVE-2024-4577) - Windows</td>
+        <td class="num">1</td>
+        <td class="num">9.8</td>
+        <td class="num">&gt;0.99</td>
+        <td><span class="tag">KEV</span></td>
+        <td class="reason">dans KEV (ajoutée le 2024-06-12), utilisée par des rançongiciels</td>
+      </tr>
+      <tr>
+        <td><span class="prio"><i style="background: #a61b1b"></i>Urgente</span></td>
+        <td class="mono">CVE-2022-40684</td>
+        <td>Fortinet FortiOS Authentication Bypass Vulnerability</td>
+        <td class="num">1</td>
+        <td class="num">9.8</td>
+        <td class="num">&gt;0.99</td>
+        <td><span class="tag">KEV</span></td>
+        <td class="reason">dans KEV (ajoutée le 2022-10-11), utilisée par des rançongiciels</td>
+      </tr>
+      <tr>
+        <td><span class="prio"><i style="background: #a61b1b"></i>Urgente</span></td>
+        <td class="mono">CVE-2022-41082</td>
+        <td>Microsoft Exchange Server Multiple Vulnerabilities (ProxyNotShell)</td>
+        <td class="num">1</td>
+        <td class="num">8.8</td>
+        <td class="num">&gt;0.99</td>
+        <td><span class="tag">KEV</span></td>
+        <td class="reason">dans KEV (ajoutée le 2022-09-30), utilisée par des rançongiciels</td>
+      </tr>
+      <tr>
+        <td><span class="prio"><i style="background: #a61b1b"></i>Urgente</span></td>
+        <td class="mono">CVE-2022-41040</td>
+        <td>Microsoft Exchange Server Multiple Vulnerabilities (ProxyNotShell)</td>
+        <td class="num">1</td>
+        <td class="num">8.8</td>
+        <td class="num">&gt;0.99</td>
+        <td><span class="tag">KEV</span></td>
+        <td class="reason">dans KEV (ajoutée le 2022-09-30), utilisée par des rançongiciels</td>
+      </tr>
+      <tr>
+        <td><span class="prio"><i style="background: #a61b1b"></i>Urgente</span></td>
+        <td class="mono">CVE-2023-34362</td>
+        <td>Progress MOVEit Transfer SQL Injection Vulnerability</td>
+        <td class="num">1</td>
+        <td class="num">9.8</td>
+        <td class="num">&gt;0.99</td>
+        <td><span class="tag">KEV</span></td>
+        <td class="reason">dans KEV (ajoutée le 2023-06-02), utilisée par des rançongiciels</td>
+      </tr>
+      <tr>
+        <td><span class="prio"><i style="background: #a61b1b"></i>Urgente</span></td>
+        <td class="mono">CVE-2020-0796</td>
+        <td>Microsoft Windows SMBv3 Compression RCE Vulnerability (SMBGhost)</td>
+        <td class="num">1</td>
+        <td class="num">10.0</td>
+        <td class="num">&gt;0.99</td>
+        <td><span class="tag">KEV</span></td>
+        <td class="reason">dans KEV (ajoutée le 2022-02-10), utilisée par des rançongiciels</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="page-break">
+  <h2>Actions urgentes</h2>
+  <p class="note">Détections de priorité Urgente, à corriger avant l&#39;échéance.</p>
+  <table>
+    <thead><tr>
+      <th>Échéance</th><th>Hôte</th><th>Vulnérabilité</th>
+      <th>Ports</th><th>Raison</th>
+    </tr></thead>
+    <tbody>
+      <tr>
+        <td>18/12/2026</td>
+        <td><span class="mono">198.51.100.61</span><br><span class="muted">ard-legacy-01.ardoise.example</span></td>
+        <td>Microsoft Windows SMB Server Multiple Vulnerabilities (MS17-010)</td>
+        <td class="mono">445/tcp</td>
+        <td class="reason">CVE-2017-0147 : dans KEV (ajoutée le 2022-05-24), utilisée par des rançongiciels [6 CVE]</td>
+      </tr>
+      <tr>
+        <td>18/12/2026</td>
+        <td><span class="mono">198.51.100.30</span><br><span class="muted">ard-wiki-01.ardoise.example</span></td>
+        <td>Atlassian Confluence Multiple Critical Vulnerabilities (2023)</td>
+        <td class="mono">8090/tcp</td>
+        <td class="reason">CVE-2023-22527 : dans KEV (ajoutée le 2024-01-24), utilisée par des rançongiciels [2 CVE]</td>
+      </tr>
+      <tr>
+        <td>18/12/2026</td>
+        <td><span class="mono">192.0.2.25</span><br><span class="muted">ard-mail-01.ardoise.example</span></td>
+        <td>Microsoft Exchange Server Multiple Vulnerabilities (ProxyNotShell)</td>
+        <td class="mono">443/tcp</td>
+        <td class="reason">CVE-2022-41082 : dans KEV (ajoutée le 2022-09-30), utilisée par des rançongiciels [2 CVE]</td>
+      </tr>
+      <tr>
+        <td>18/12/2026</td>
+        <td><span class="mono">198.51.100.6</span><br><span class="muted">ard-dc-02.ardoise.example</span></td>
+        <td>Microsoft Windows Print Spooler RCE Vulnerability (PrintNightmare)</td>
+        <td class="mono">445/tcp</td>
+        <td class="reason">CVE-2021-34527 : dans KEV (ajoutée le 2021-11-03), utilisée par des rançongiciels [2 CVE]</td>
+      </tr>
+      <tr>
+        <td>18/12/2026</td>
+        <td><span class="mono">198.51.100.21</span><br><span class="muted">ard-print-01.ardoise.example</span></td>
+        <td>Microsoft Windows Print Spooler RCE Vulnerability (PrintNightmare)</td>
+        <td class="mono">445/tcp</td>
+        <td class="reason">CVE-2021-34527 : dans KEV (ajoutée le 2021-11-03), utilisée par des rançongiciels [2 CVE]</td>
+      </tr>
+      <tr>
+        <td>18/12/2026</td>
+        <td><span class="mono">198.51.100.61</span><br><span class="muted">ard-legacy-01.ardoise.example</span></td>
+        <td>Microsoft IIS HTTP.sys RCE Vulnerability (MS15-034)</td>
+        <td class="mono">80/tcp</td>
+        <td class="reason">dans KEV (ajoutée le 2022-02-10)</td>
+      </tr>
+      <tr>
+        <td>18/12/2026</td>
+        <td><span class="mono">192.0.2.10</span><br><span class="muted">ard-fw-01.ardoise.example</span></td>
+        <td>Fortinet FortiOS SSL VPN Path Traversal Vulnerability</td>
+        <td class="mono">10443/tcp</td>
+        <td class="reason">dans KEV (ajoutée le 2021-11-03), utilisée par des rançongiciels</td>
+      </tr>
+      <tr>
+        <td>18/12/2026</td>
+        <td><span class="mono">198.51.100.61</span><br><span class="muted">ard-legacy-01.ardoise.example</span></td>
+        <td>Microsoft Windows Remote Desktop Services RCE (BlueKeep)</td>
+        <td class="mono">3389/tcp</td>
+        <td class="reason">dans KEV (ajoutée le 2021-11-03), utilisée par des rançongiciels</td>
+      </tr>
+      <tr>
+        <td>18/12/2026</td>
+        <td><span class="mono">198.51.100.31</span><br><span class="muted">ard-ci-01.ardoise.example</span></td>
+        <td>Jenkins &lt; 2.442, LTS &lt; 2.426.3 Arbitrary File Read Vulnerability</td>
+        <td class="mono">8080/tcp</td>
+        <td class="reason">dans KEV (ajoutée le 2024-08-19), utilisée par des rançongiciels</td>
+      </tr>
+      <tr>
+        <td>18/12/2026</td>
+        <td><span class="mono">192.0.2.11</span><br><span class="muted">ard-vpn-01.ardoise.example</span></td>
+        <td>Citrix NetScaler ADC/Gateway Information Disclosure (Citrix Bleed)</td>
+        <td class="mono">443/tcp</td>
+        <td class="reason">dans KEV (ajoutée le 2023-10-18), utilisée par des rançongiciels</td>
+      </tr>
+      <tr>
+        <td>18/12/2026</td>
+        <td><span class="mono">198.51.100.60</span><br><span class="muted">ard-lab-01.ardoise.example</span></td>
+        <td>OpenSSL Heartbeat Information Disclosure (Heartbleed)</td>
+        <td class="mono">443/tcp</td>
+        <td class="reason">dans KEV (ajoutée le 2022-05-04)</td>
+      </tr>
+      <tr>
+        <td>18/12/2026</td>
+        <td><span class="mono">192.0.2.40</span><br><span class="muted">ard-proxy-01.ardoise.example</span></td>
+        <td>HTTP/2 Rapid Reset DoS Vulnerability</td>
+        <td class="mono">443/tcp</td>
+        <td class="reason">dans KEV (ajoutée le 2023-10-10)</td>
+      </tr>
+      <tr>
+        <td>18/12/2026</td>
+        <td><span class="mono">198.51.100.70</span><br><span class="muted">ard-cam-01.ardoise.example</span></td>
+        <td>OpenSSL Heartbeat Information Disclosure (Heartbleed)</td>
+        <td class="mono">443/tcp</td>
+        <td class="reason">dans KEV (ajoutée le 2022-05-04)</td>
+      </tr>
+      <tr>
+        <td>18/12/2026</td>
+        <td><span class="mono">198.51.100.40</span><br><span class="muted">ard-mon-01.ardoise.example</span></td>
+        <td>Apache ActiveMQ OpenWire RCE Vulnerability</td>
+        <td class="mono">61616/tcp</td>
+        <td class="reason">dans KEV (ajoutée le 2023-11-02), utilisée par des rançongiciels</td>
+      </tr>
+      <tr>
+        <td>18/12/2026</td>
+        <td><span class="mono">192.0.2.21</span><br><span class="muted">ard-web-02.ardoise.example</span></td>
+        <td>PHP &lt; 8.1.29, 8.2.x &lt; 8.2.20, 8.3.x &lt; 8.3.8 Argument Injection (CVE-2024-4577) - Windows</td>
+        <td class="mono">443/tcp</td>
+        <td class="reason">dans KEV (ajoutée le 2024-06-12), utilisée par des rançongiciels</td>
+      </tr>
+      <tr>
+        <td>18/12/2026</td>
+        <td><span class="mono">192.0.2.10</span><br><span class="muted">ard-fw-01.ardoise.example</span></td>
+        <td>Fortinet FortiOS Authentication Bypass Vulnerability</td>
+        <td class="mono">443/tcp</td>
+        <td class="reason">dans KEV (ajoutée le 2022-10-11), utilisée par des rançongiciels</td>
+      </tr>
+      <tr>
+        <td>18/12/2026</td>
+        <td><span class="mono">192.0.2.20</span><br><span class="muted">ard-web-01.ardoise.example</span></td>
+        <td>Apache HTTP Server &lt; 2.4.60 Multiple Vulnerabilities</td>
+        <td class="mono">443/tcp</td>
+        <td class="reason">CVE-2024-38475 : dans KEV (ajoutée le 2025-05-01) [7 CVE]</td>
+      </tr>
+      <tr>
+        <td>18/12/2026</td>
+        <td><span class="mono">192.0.2.21</span><br><span class="muted">ard-web-02.ardoise.example</span></td>
+        <td>Apache HTTP Server &lt; 2.4.60 Multiple Vulnerabilities</td>
+        <td class="mono">443/tcp</td>
+        <td class="reason">CVE-2024-38475 : dans KEV (ajoutée le 2025-05-01) [7 CVE]</td>
+      </tr>
+      <tr>
+        <td>18/12/2026</td>
+        <td><span class="mono">192.0.2.20</span><br><span class="muted">ard-web-01.ardoise.example</span></td>
+        <td>Apache httpd 2.4.59 mod_rewrite issues</td>
+        <td class="mono">443/tcp</td>
+        <td class="reason">CVE-2024-38475 : dans KEV (ajoutée le 2025-05-01) [2 CVE]</td>
+      </tr>
+      <tr>
+        <td>18/12/2026</td>
+        <td><span class="mono">192.0.2.30</span><br><span class="muted">ard-ftp-01.ardoise.example</span></td>
+        <td>Progress MOVEit Transfer SQL Injection Vulnerability</td>
+        <td class="mono">443/tcp</td>
+        <td class="reason">dans KEV (ajoutée le 2023-06-02), utilisée par des rançongiciels</td>
+      </tr>
+      <tr>
+        <td>18/12/2026</td>
+        <td><span class="mono">198.51.100.50</span><br><span class="muted">ard-rds-01.ardoise.example</span></td>
+        <td>Microsoft Windows SMBv3 Compression RCE Vulnerability (SMBGhost)</td>
+        <td class="mono">445/tcp</td>
+        <td class="reason">dans KEV (ajoutée le 2022-02-10), utilisée par des rançongiciels</td>
+      </tr>
+      <tr>
+        <td>18/12/2026</td>
+        <td><span class="mono">192.0.2.11</span><br><span class="muted">ard-vpn-01.ardoise.example</span></td>
+        <td>Citrix NetScaler ADC/Gateway Unauthenticated RCE</td>
+        <td class="mono">443/tcp</td>
+        <td class="reason">dans KEV (ajoutée le 2023-07-19), utilisée par des rançongiciels</td>
+      </tr>
+      <tr>
+        <td>18/12/2026</td>
+        <td><span class="mono">198.51.100.6</span><br><span class="muted">ard-dc-02.ardoise.example</span></td>
+        <td>Microsoft Windows Netlogon Elevation of Privilege Vulnerability (Zerologon)</td>
+        <td class="mono">445/tcp</td>
+        <td class="reason">dans KEV (ajoutée le 2021-11-03), utilisée par des rançongiciels</td>
+      </tr>
+      <tr>
+        <td>18/12/2026</td>
+        <td><span class="mono">198.51.100.10</span><br><span class="muted">ard-erp-01.ardoise.example</span></td>
+        <td>Apache Tomcat AJP RCE Vulnerability (Ghostcat)</td>
+        <td class="mono">8009/tcp</td>
+        <td class="reason">dans KEV (ajoutée le 2022-03-03)</td>
+      </tr>
+      <tr>
+        <td>18/12/2026</td>
+        <td><span class="mono">192.0.2.20</span><br><span class="muted">ard-web-01.ardoise.example</span></td>
+        <td>jQuery &lt; 3.5.0 Multiple XSS Vulnerabilities</td>
+        <td class="mono">443/tcp</td>
+        <td class="reason">CVE-2020-11023 : dans KEV (ajoutée le 2025-01-23) [2 CVE]</td>
+      </tr>
+      <tr>
+        <td>18/12/2026</td>
+        <td><span class="mono">198.51.100.30</span><br><span class="muted">ard-wiki-01.ardoise.example</span></td>
+        <td>jQuery &lt; 3.5.0 Multiple XSS Vulnerabilities</td>
+        <td class="mono">443/tcp</td>
+        <td class="reason">CVE-2020-11023 : dans KEV (ajoutée le 2025-01-23) [2 CVE]</td>
+      </tr>
+      <tr>
+        <td>18/12/2026</td>
+        <td><span class="mono">198.51.100.61</span><br><span class="muted">ard-legacy-01.ardoise.example</span></td>
+        <td>Microsoft Windows Server Service RCE Vulnerability (MS08-067)</td>
+        <td class="mono">445/tcp</td>
+        <td class="reason">dans KEV (ajoutée le 2026-05-20)</td>
+      </tr>
+      <tr>
+        <td>18/12/2026</td>
+        <td><span class="mono">198.51.100.11</span><br><span class="muted">ard-db-01.ardoise.example</span></td>
+        <td>Linux Kernel Privilege Escalation Vulnerability (Dirty Pipe)</td>
+        <td class="mono">–</td>
+        <td class="reason">dans KEV (ajoutée le 2022-04-25)</td>
+      </tr>
+      <tr>
+        <td>18/12/2026</td>
+        <td><span class="mono">198.51.100.120</span><br><span class="muted">ard-print-02.ardoise.example</span></td>
+        <td>Print Spooler remote code execution</td>
+        <td class="mono">445/tcp</td>
+        <td class="reason">dans KEV (ajoutée le 2021-11-03), utilisée par des rançongiciels</td>
+      </tr>
+      <tr>
+        <td>18/12/2026</td>
+        <td><span class="mono">198.51.100.5</span><br><span class="muted">ard-dc-01.ardoise.example</span></td>
+        <td>Microsoft Active Directory Domain Services EoP (Certifried)</td>
+        <td class="mono">445/tcp</td>
+        <td class="reason">dans KEV (ajoutée le 2022-08-18)</td>
+      </tr>
+      <tr>
+        <td>18/12/2026</td>
+        <td><span class="mono">198.51.100.11</span><br><span class="muted">ard-db-01.ardoise.example</span></td>
+        <td>glibc ld.so Buffer Overflow Vulnerability (Looney Tunables)</td>
+        <td class="mono">–</td>
+        <td class="reason">dans KEV (ajoutée le 2023-11-21)</td>
+      </tr>
+      <tr>
+        <td>18/12/2026</td>
+        <td><span class="mono">198.51.100.11</span><br><span class="muted">ard-db-01.ardoise.example</span></td>
+        <td>Linux Kernel nf_tables Use-After-Free Vulnerability</td>
+        <td class="mono">–</td>
+        <td class="reason">dans KEV (ajoutée le 2024-05-30), utilisée par des rançongiciels</td>
+      </tr>
+      <tr>
+        <td>18/12/2026</td>
+        <td><span class="mono">198.51.100.10</span><br><span class="muted">ard-erp-01.ardoise.example</span></td>
+        <td>Apache Commons Text RCE Vulnerability (Text4Shell)</td>
+        <td class="mono">8080/tcp</td>
+        <td class="reason">CVSS 9.8 + EPSS &gt;0.99 ; hôte critique (criticité 3) : +1 niveau</td>
+      </tr>
+      <tr>
+        <td>18/12/2026</td>
+        <td><span class="mono">192.0.2.25</span><br><span class="muted">ard-mail-01.ardoise.example</span></td>
+        <td>SSL/TLS: Report Vulnerable Cipher Suites for HTTPS</td>
+        <td class="mono">443/tcp</td>
+        <td class="reason">CVSS 7.5 + EPSS &gt;0.99 ; hôte critique (criticité 3) : +1 niveau</td>
+      </tr>
+      <tr>
+        <td>18/12/2026</td>
+        <td><span class="mono">192.0.2.10</span><br><span class="muted">ard-fw-01.ardoise.example</span></td>
+        <td>SSL/TLS: Report Vulnerable Cipher Suites for HTTPS</td>
+        <td class="mono">443/tcp, 8443/tcp</td>
+        <td class="reason">CVSS 7.5 + EPSS &gt;0.99 ; hôte critique (criticité 3) : +1 niveau</td>
+      </tr>
+      <tr>
+        <td>18/12/2026</td>
+        <td><span class="mono">198.51.100.11</span><br><span class="muted">ard-db-01.ardoise.example</span></td>
+        <td>OpenSSH 8.5p1 - 9.7p1 Signal Handler Race Condition RCE (regreSSHion)</td>
+        <td class="mono">22/tcp</td>
+        <td class="reason">CVSS 8.1 + EPSS &gt;0.99 ; hôte critique (criticité 3) : +1 niveau</td>
+      </tr>
+      <tr>
+        <td>18/12/2026</td>
+        <td><span class="mono">192.0.2.21</span><br><span class="muted">ard-web-02.ardoise.example</span></td>
+        <td>Apache HTTP Server &lt; 2.4.59 Multiple Vulnerabilities</td>
+        <td class="mono">443/tcp</td>
+        <td class="reason">CVE-2024-27316 : CVSS 7.5 + EPSS 0.89 ; hôte critique (criticité 3) : +1 niveau [3 CVE]</td>
+      </tr>
+      <tr>
+        <td>18/12/2026</td>
+        <td><span class="mono">198.51.100.11</span><br><span class="muted">ard-db-01.ardoise.example</span></td>
+        <td>curl SOCKS5 Heap Buffer Overflow Vulnerabilities</td>
+        <td class="mono">–</td>
+        <td class="reason">CVE-2023-38545 : CVSS 9.8 + EPSS 0.78 ; hôte critique (criticité 3) : +1 niveau [2 CVE]</td>
+      </tr>
+      <tr>
+        <td>18/12/2026</td>
+        <td><span class="mono">192.0.2.21</span><br><span class="muted">ard-web-02.ardoise.example</span></td>
+        <td>Microsoft Windows TCP/IP IPv6 RCE Vulnerability</td>
+        <td class="mono">–</td>
+        <td class="reason">CVSS 9.8 + EPSS 0.72 ; hôte critique (criticité 3) : +1 niveau</td>
+      </tr>
+      <tr>
+        <td>18/12/2026</td>
+        <td><span class="mono">192.0.2.25</span><br><span class="muted">ard-mail-01.ardoise.example</span></td>
+        <td>Microsoft Windows Multiple Vulnerabilities (KB5062557)</td>
+        <td class="mono">445/tcp</td>
+        <td class="reason">CVE-2025-47981 : CVSS 9.8 + EPSS 0.41 ; hôte critique (criticité 3) : +1 niveau [93 CVE]</td>
+      </tr>
+    </tbody>
+  </table>
+<p class="note">… et 4 autres détections urgentes (voir l&#39;export CSV).</p></section>
+
+<section class="annex">
+  <h2>Annexe : politique de priorisation et délais</h2>
+  <p>Règle appliquée à chaque couple (détection, CVE), de la plus urgente à la moins urgente :</p>
+  <ol>
+    <li>Urgente : la CVE figure au catalogue CISA KEV.</li>
+    <li>Haute : CVSS ≥ 7.0 et EPSS ≥ 0.1 ; ou détection sans CVE de sévérité High/Critical.</li>
+    <li>Moyenne : CVSS ≥ 7.0 ou EPSS ≥ 0.05 ; ou détection sans CVE de sévérité Medium.</li>
+    <li>Faible : tout le reste.</li>
+  </ol>
+  <ul>
+    <li>La priorité d&#39;une détection est la plus haute de ses CVE.</li>
+    <li>Criticité de l&#39;hôte (inventaire, 1 à 3 ; 2 si absent) : à partir de 3, la priorité monte de 1 niveau (Urgente reste Urgente).</li>
+    <li>Les détections sans CVE (identifiants par défaut, système en fin de vie…) ne sont pas écartées : faute de donnée KEV/EPSS, elles sont classées d&#39;après la sévérité du scanner.</li>
+    <li>Périmètre : dernier scan de chaque hôte (par scanner).</li>
+  </ul>
+  <h3>Délais cibles</h3>
+  <table>
+    <thead><tr><th>Priorité</th><th class="num">Délai cible</th>
+      <th>Échéance</th><th class="num">Poids du score d&#39;hôte</th></tr></thead>
+    <tbody>
+      <tr><td><span class="prio"><i style="background: #a61b1b"></i>Urgente</span></td>
+        <td class="num">7 j</td><td>18/12/2026</td>
+        <td class="num">25</td></tr>
+      <tr><td><span class="prio"><i style="background: #dd5b0b"></i>Haute</span></td>
+        <td class="num">30 j</td><td>10/01/2027</td>
+        <td class="num">6</td></tr>
+      <tr><td><span class="prio"><i style="background: #e6ab02"></i>Moyenne</span></td>
+        <td class="num">90 j</td><td>11/03/2027</td>
+        <td class="num">2</td></tr>
+      <tr><td><span class="prio"><i style="background: #3b7ddd"></i>Faible</span></td>
+        <td class="num">180 j</td><td>09/06/2027</td>
+        <td class="num">1</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Date de référence des délais : 11/12/2026</p>
+  <h3>Sources des données</h3>
+  <ul>
+<li>CISA KEV : données du 2026-12-08 (il y a 3 j), source : copie embarquée (hors ligne), 1815 CVE</li><li>FIRST EPSS : données du 2026-12-08 (il y a 3 j), source : copie embarquée (hors ligne), 2011 CVE</li>    <li>Catalogue KEV : CISA, Known Exploited Vulnerabilities, https://www.cisa.gov/known-exploited-vulnerabilities-catalog</li>
+    <li>Scores EPSS : FIRST.org, Exploit Prediction Scoring System, https://www.first.org/epss</li>
+  </ul>
+  <h3>Limites</h3>
+  <p>Priora ne scanne pas : il dépend de la couverture et de la qualité des scans importés. L&#39;EPSS estime une probabilité d&#39;exploitation à 30 jours, pas un risque métier. L&#39;absence d&#39;une CVE dans KEV ne prouve pas qu&#39;elle n&#39;est pas exploitée.</p>
+</section>
+
+<footer>Rapport autonome, lisible hors ligne. Aucune donnée n&#39;a été envoyée à un service externe. · Généré le 11/12/2026 14:02 par Priora 0.1.0</footer>
+</main>
+</body>
+</html>

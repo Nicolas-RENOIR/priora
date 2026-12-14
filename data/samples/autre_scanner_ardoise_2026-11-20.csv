@@ -1,0 +1,20 @@
+﻿Asset;DNS Name;Port;Proto;Plugin ID;Vulnerability;CVE;CVSS v3;Risk;Last Seen;Remediation
+192.0.2.11;ard-vpn-01.ardoise.example;443;tcp;SND-1001;Citrix NetScaler Session Token Leak;CVE-2023-4966;9.4;Critique;20/11/2026 09:30;Apply vendor build 13.1-49.15 and kill all sessions.
+192.0.2.10;ard-fw-01.ardoise.example;443;tcp;SND-2040;TLS 64-bit Block Cipher (SWEET32);CVE-2016-2183;7.5;Élevé;20/11/2026 09:33;Disable 3DES cipher suites.
+198.51.100.6;ard-dc-02.ardoise.example;445;tcp;SND-3300;Netlogon Elevation of Privilege;CVE-2020-1472;10.0 (AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H);Critique;20/11/2026 09:36;"Install the August 2020 security update; enforce secure RPC."
+198.51.100.11;ard-db-01.ardoise.example;22;tcp;SND-4410;OpenSSH signal handler race;CVE-2024-6387;8,1;Élevé;20/11/2026 09:39;Upgrade OpenSSH to 9.8p1 or later.
+198.51.100.31;ard-ci-01.ardoise.example;22;tcp;SND-4410;OpenSSH signal handler race;CVE-2024-6387;8,1;Élevé;20/11/2026 09:42;Upgrade OpenSSH to 9.8p1 or later.
+198.51.100.31;ard-ci-01.ardoise.example;8080;tcp;SND-5120;Jenkins CLI arbitrary file read;CVE-2024-23897;9.8;Critique;20/11/2026 09:45;"Upgrade Jenkins; disable the CLI."
+198.51.100.31;ard-ci-01.ardoise.example;22;tcp;SND-4415;OpenSSH 9.x multiple issues;CVE-2025-26465 CVE-2025-26466;6.8;Moyen;20/11/2026 09:48;Upgrade OpenSSH to 9.9p2.
+198.51.100.11;ard-db-01.ardoise.example;;;SND-6001;OpenSSL denial of service (2024);"CVE-2024-0727;CVE-2024-4741";5.5;Moyen;20/11/2026 09:51;Update the openssl package.
+192.0.2.20;ard-web-01.ardoise.example;443;tcp;SND-7002;Apache httpd 2.4.59 mod_rewrite issues;CVE-2024-38475, CVE-2024-38476;9.1;Critique;20/11/2026 09:54;Upgrade Apache httpd to 2.4.62.
+198.51.100.21;ard-print-01.ardoise.example;;;SND-3410;Windows TCP/IP IPv6 remote code execution;CVE-2024-38063;9.8;Critique;20/11/2026 09:57;Install the August 2024 cumulative update.
+192.0.2.30;ard-ftp-01.ardoise.example;443;tcp;SND-8100;MOVEit Transfer SQL injection;CVE-2023-34362;9.8;Critique;20/11/2026 10:00;"Apply the vendor patch.
+Then review logs; rotate credentials."
+198.51.100.40;ard-mon-01.ardoise.example;161;udp;SND-9001;SNMP agent default community;;7.5;Élevé;20/11/2026 10:03;"Change the community string; restrict SNMP to the admin network."
+198.51.100.50;ard-rds-01.ardoise.example;445;tcp;SND-9010;SMB signing not required;;5.3;Moyen;20/11/2026 10:06;Require SMB signing by GPO.
+198.51.100.70;ard-cam-01.ardoise.example;23;tcp;SND-9020;Telnet service enabled;;4.8;Moyen;20/11/2026 10:09;"Disable Telnet; use SSH."
+198.51.100.120;ard-print-02.ardoise.example;445;tcp;SND-3350;Print Spooler remote code execution;CVE-2021-1675;8.8;Élevé;20/11/2026 10:12;"Install the July 2021 security update; disable the spooler."
+198.51.100.120;ard-print-02.ardoise.example;;;SND-0001;Operating system identified;;;Info;20/11/2026 10:15;
+192.0.2.10;ard-fw-01.ardoise.example;443;tcp;SND-0002;Open port;;;Info;20/11/2026 10:18;
+198.51.100.6;ard-dc-02.ardoise.example;389;tcp;SND-0002;Open port;;;Info;20/11/2026 10:21;

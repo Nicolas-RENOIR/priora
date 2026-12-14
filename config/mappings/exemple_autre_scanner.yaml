@@ -1,0 +1,47 @@
+# Exemple de correspondance « CSV mappé » : décrit l'export d'un scanner
+# FICTIF (« Sonde ») utilisé par data/samples/autre_scanner_ardoise_2026-11-20.csv.
+# Copiez ce fichier, adaptez les noms de colonnes à votre export, et déposez-le
+# dans config/mappings/ (reconnaissance automatique) ou dans l'interface.
+
+# Identifiant du scanner, stocké dans chaque détection (lettres, chiffres, _ . -)
+name: sonde
+# Libellé affiché
+label: "Sonde (exemple de CSV mappé)"
+
+# Reconnaissance automatique : toutes ces colonnes doivent être présentes.
+# Sans cette section, la correspondance doit être choisie manuellement.
+detect:
+  required_columns: ["Asset", "Vulnerability", "Risk", "Plugin ID"]
+
+# Champ du modèle commun : nom de la colonne dans VOTRE export.
+# Seuls host et title sont obligatoires.
+columns:
+  host: "Asset"              # adresse IP de l'hôte (obligatoire)
+  title: "Vulnerability"     # intitulé de la détection (obligatoire)
+  cve: "CVE"                 # une ou plusieurs CVE (tout séparateur accepté)
+  cvss: "CVSS v3"            # « 7.5 », « 7,5 » ou « 7.5 (AV:N/…) »
+  severity: "Risk"           # sévérité du scanner (sert aux détections sans CVE)
+  port: "Port"
+  protocol: "Proto"
+  date: "Last Seen"          # date de détection
+  hostname: "DNS Name"
+  finding_id: "Plugin ID"    # identifiant du contrôle chez le scanner
+  solution: "Remediation"
+  # scan_id: "Scan"          # facultatif : sinon « <name>:<nom du fichier> »
+  # detection_id: "ID"       # facultatif : sinon empreinte calculée
+
+options:
+  # Format de date (syntaxe strptime). Vide = ISO 8601 puis détection souple.
+  date_format: "%d/%m/%Y %H:%M"
+  dayfirst: true
+  # Traduction des valeurs de sévérité vers High / Medium / Low / Critical
+  severity_map:
+    Critique: Critical
+    Élevé: High
+    Moyen: Medium
+    Faible: Low
+    Info: Info
+  # Lignes à ignorer (équivalent des lignes « Log » d'OpenVAS)
+  exclude_severities: [Info]
+  # Chercher des CVE dans le titre quand la colonne CVE est vide
+  cve_from_title: true

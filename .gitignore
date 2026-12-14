@@ -1,0 +1,52 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# --- Secrets / environnement ---
+.env
+.env.*
+!.env.example
+
+# --- Cache des flux KEV / EPSS / NVD (régénérable) ---
+.cache/
+cache/
+data/cache/
+
+# --- Exports et données privées de l'utilisateur : NE JAMAIS COMMITTER ---
+# Déposez vos exports réels dans imports/ ou private/, ils sont ignorés.
+imports/*
+!imports/README.md
+private/
+exports/
+data/private/
+*.nessus
+*.xml
+!tests/fixtures/**/*.nessus
+!tests/fixtures/**/*.xml
+# Rapports générés (sauf le rapport d'exemple publié dans docs/)
+reports/*
+!reports/README.md
+*.report.html
+# Les seuls CSV versionnés sont les fixtures publiques et les données fictives
+*.csv
+!tests/fixtures/**/*.csv
+!data/samples/*.csv
+!data/snapshots/*.csv
+!examples/**/*.csv
+
+# --- Systèmes / éditeurs ---
+.DS_Store
+.idea/
+.vscode/
+*.swp

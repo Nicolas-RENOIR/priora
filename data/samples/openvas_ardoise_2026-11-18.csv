@@ -1,0 +1,1345 @@
+IP,Hostname,Port,Port Protocol,CVSS,Severity,QoD,Solution Type,NVT Name,Summary,Specific Result,NVT OID,CVEs,Task ID,Task Name,Timestamp,Result ID,Impact,Solution,Affected Software/OS,Vulnerability Insight,Vulnerability Detection Method,Product Detection Result,BIDs,CERTs,Other References,Max Severity EPSS score,Max Severity EPSS percentile
+192.0.2.10,ard-fw-01.ardoise.example,10443,tcp,9.8,High,98,VendorFix,Fortinet FortiOS SSL VPN Path Traversal Vulnerability,"Fortinet FortiOS SSL VPN Path Traversal Vulnerability.
+  (Exemple fictif généré pour Priora.)","Installed version: 6.0.4
+Fixed version:     None
+Installation
+path / port:       10443/tcp
+",1.3.6.1.4.1.25623.1.0.990029,CVE-2018-13379,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:00:39+01:00,10756831-e6ff-4adb-aa41-227278fa85f1,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+Fortinet FortiOS SSL VPN Path Traversal Vulnerability
+(OID: 1.3.6.1.4.1.25623.1.0.990029)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+192.0.2.10,ard-fw-01.ardoise.example,443,tcp,9.8,High,98,VendorFix,Fortinet FortiOS Authentication Bypass Vulnerability,"Fortinet FortiOS Authentication Bypass Vulnerability.
+  (Exemple fictif généré pour Priora.)","Installed version: 7.0.6
+Fixed version:     7.0.7
+Installation
+path / port:       443/tcp
+",1.3.6.1.4.1.25623.1.0.990027,CVE-2022-40684,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:01:32+01:00,66a97e92-50a7-4dd5-80ba-23729d13e51e,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+Fortinet FortiOS Authentication Bypass Vulnerability
+(OID: 1.3.6.1.4.1.25623.1.0.990027)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+192.0.2.10,ard-fw-01.ardoise.example,443,tcp,4.3,Medium,97,Mitigation,SSL/TLS: Deprecated TLSv1.0 and TLSv1.1 Protocol Detection,"SSL/TLS: Deprecated TLSv1.0 and TLSv1.1 Protocol Detection.
+  (Exemple fictif généré pour Priora.)","The host is vulnerable according to: CVE-2011-3389, CVE-2015-0204.
+",1.3.6.1.4.1.25623.1.0.990087,"CVE-2011-3389,CVE-2015-0204",0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:02:45+01:00,5d83fada-c192-4e33-b319-713d4e43a7dc,Successful exploitation may compromise the host.,Disable TLSv1.0 and TLSv1.1 and enable TLSv1.2+.,,,"Details:
+SSL/TLS: Deprecated TLSv1.0 and TLSv1.1 Protocol Detection
+(OID: 1.3.6.1.4.1.25623.1.0.990087)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+192.0.2.10,ard-fw-01.ardoise.example,443,tcp,7.5,High,70,Mitigation,SSL/TLS: Report Vulnerable Cipher Suites for HTTPS,"SSL/TLS: Report Vulnerable Cipher Suites for HTTPS.
+  (Exemple fictif généré pour Priora.)","'Vulnerable' cipher suites accepted by this service via the TLSv1.2 protocol:
+
+TLS_RSA_WITH_3DES_EDE_CBC_SHA (SWEET32)
+",1.3.6.1.4.1.25623.1.0.990082,CVE-2016-2183,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:03:19+01:00,d7a5709b-4b93-436c-90d4-c4e589feae33,Successful exploitation may compromise the host.,"Disable 64-bit block ciphers (3DES, IDEA).",,,"Details:
+SSL/TLS: Report Vulnerable Cipher Suites for HTTPS
+(OID: 1.3.6.1.4.1.25623.1.0.990082)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+192.0.2.10,ard-fw-01.ardoise.example,443,tcp,4.0,Medium,75,Mitigation,SSL/TLS: Certificate Signed Using A Weak Signature Algorithm,"SSL/TLS: Certificate Signed Using A Weak Signature Algorithm.
+  (Exemple fictif généré pour Priora.)",,1.3.6.1.4.1.25623.1.0.990014,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:03:50+01:00,1d1422cf-2ca7-4060-aaa5-4fae8be6e066,Successful exploitation may compromise the host.,Replace the certificate with one signed using SHA-256 or better.,,,"Details:
+SSL/TLS: Certificate Signed Using A Weak Signature Algorithm
+(OID: 1.3.6.1.4.1.25623.1.0.990014)
+",,,,,,
+192.0.2.10,ard-fw-01.ardoise.example,,,2.6,Low,97,Mitigation,TCP Timestamps Information Disclosure,"TCP Timestamps Information Disclosure.
+  (Exemple fictif généré pour Priora.)","It was detected that the host implements RFC1323/RFC7323.
+
+Packet 1: 1912048204
+Packet 2: 1912049513
+",1.3.6.1.4.1.25623.1.0.990083,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:05:19+01:00,13e2e8f6-cda7-4b29-95c6-276f45adef7a,Successful exploitation may compromise the host.,Disable TCP timestamps (net.ipv4.tcp_timestamps = 0).,,,"Details:
+TCP Timestamps Information Disclosure
+(OID: 1.3.6.1.4.1.25623.1.0.990083)
+",,,,,,
+192.0.2.10,ard-fw-01.ardoise.example,8443,tcp,7.5,High,98,Mitigation,SSL/TLS: Report Vulnerable Cipher Suites for HTTPS,"SSL/TLS: Report Vulnerable Cipher Suites for HTTPS.
+  (Exemple fictif généré pour Priora.)","'Vulnerable' cipher suites accepted by this service via the TLSv1.2 protocol:
+
+TLS_RSA_WITH_3DES_EDE_CBC_SHA (SWEET32)
+",1.3.6.1.4.1.25623.1.0.990082,CVE-2016-2183,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:06:09+01:00,70b40aec-747d-4cea-80f4-eb6739faa575,Successful exploitation may compromise the host.,"Disable 64-bit block ciphers (3DES, IDEA).",,,"Details:
+SSL/TLS: Report Vulnerable Cipher Suites for HTTPS
+(OID: 1.3.6.1.4.1.25623.1.0.990082)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+192.0.2.10,ard-fw-01.ardoise.example,443,tcp,0.0,Log,80,,Services,"Services.
+  (Exemple fictif généré pour Priora.)",,1.3.6.1.4.1.25623.1.0.990044,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:06:54+01:00,7146481e-18f2-46da-bb6b-bcdc8f4895fe,,,,,"Details:
+Services
+(OID: 1.3.6.1.4.1.25623.1.0.990044)
+",,,,,,
+192.0.2.10,ard-fw-01.ardoise.example,,,0.0,Log,98,,CPE Inventory,"CPE Inventory.
+  (Exemple fictif généré pour Priora.)",,1.3.6.1.4.1.25623.1.0.990042,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:08:12+01:00,0046e451-bc72-4fe3-8285-75b67d477eeb,,,,,"Details:
+CPE Inventory
+(OID: 1.3.6.1.4.1.25623.1.0.990042)
+",,,,,,
+192.0.2.11,ard-vpn-01.ardoise.example,443,tcp,9.4,High,80,VendorFix,Citrix NetScaler ADC/Gateway Information Disclosure (Citrix Bleed),"Citrix NetScaler ADC/Gateway Information Disclosure (Citrix Bleed).
+  (Exemple fictif généré pour Priora.)","Installed version: 13.1-48.47
+Fixed version:     None
+Installation
+path / port:       443/tcp
+",1.3.6.1.4.1.25623.1.0.990017,CVE-2023-4966,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:08:27+01:00,9faf28c2-205c-446d-925a-7d56d7791307,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+Citrix NetScaler ADC/Gateway Information Disclosure (Citrix Bleed)
+(OID: 1.3.6.1.4.1.25623.1.0.990017)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+192.0.2.11,ard-vpn-01.ardoise.example,443,tcp,9.8,High,98,VendorFix,Citrix NetScaler ADC/Gateway Unauthenticated RCE,"Citrix NetScaler ADC/Gateway Unauthenticated RCE.
+  (Exemple fictif généré pour Priora.)","Installed version: 13.1-48.47
+Fixed version:     13.1-49.13
+Installation
+path / port:       443/tcp
+",1.3.6.1.4.1.25623.1.0.990018,CVE-2023-3519,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:09:22+01:00,79901aed-92f9-4e1a-9815-21a7a756bee0,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+Citrix NetScaler ADC/Gateway Unauthenticated RCE
+(OID: 1.3.6.1.4.1.25623.1.0.990018)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+192.0.2.11,ard-vpn-01.ardoise.example,443,tcp,4.3,Medium,98,Mitigation,SSL/TLS: Deprecated TLSv1.0 and TLSv1.1 Protocol Detection,"SSL/TLS: Deprecated TLSv1.0 and TLSv1.1 Protocol Detection.
+  (Exemple fictif généré pour Priora.)","The host is vulnerable according to: CVE-2011-3389, CVE-2015-0204.
+",1.3.6.1.4.1.25623.1.0.990087,"CVE-2011-3389,CVE-2015-0204",0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:09:43+01:00,b5d72aea-c582-4609-9ffb-f4238b837f49,Successful exploitation may compromise the host.,Disable TLSv1.0 and TLSv1.1 and enable TLSv1.2+.,,,"Details:
+SSL/TLS: Deprecated TLSv1.0 and TLSv1.1 Protocol Detection
+(OID: 1.3.6.1.4.1.25623.1.0.990087)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+192.0.2.11,ard-vpn-01.ardoise.example,443,tcp,4.0,Medium,97,Workaround,SSL/TLS: Diffie-Hellman Key Exchange Insufficient DH Group Strength Vulnerability,"SSL/TLS: Diffie-Hellman Key Exchange Insufficient DH Group Strength Vulnerability.
+  (Exemple fictif généré pour Priora.)",,1.3.6.1.4.1.25623.1.0.990024,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:11:04+01:00,ea2f1141-660b-44c6-ae26-67fab8dc70d0,Successful exploitation may compromise the host.,Deploy (Ephemeral) Elliptic-Curve Diffie-Hellman (ECDHE) or use a 2048-bit or stronger Diffie-Hellman group.,,,"Details:
+SSL/TLS: Diffie-Hellman Key Exchange Insufficient DH Group Strength Vulnerability
+(OID: 1.3.6.1.4.1.25623.1.0.990024)
+",,,,,,
+192.0.2.11,ard-vpn-01.ardoise.example,80,tcp,4.8,Medium,98,Workaround,Cleartext Transmission of Sensitive Information via HTTP,"Cleartext Transmission of Sensitive Information via HTTP.
+  (Exemple fictif généré pour Priora.)","The following input fields were identified (URL:input name):
+
+http://host/login:password
+",1.3.6.1.4.1.25623.1.0.990034,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:11:23+01:00,f72ac482-d436-489d-b4f0-092e8b80959a,Successful exploitation may compromise the host.,Enforce the transmission of sensitive data via an encrypted SSL/TLS connection.,,,"Details:
+Cleartext Transmission of Sensitive Information via HTTP
+(OID: 1.3.6.1.4.1.25623.1.0.990034)
+",,,,,,
+192.0.2.11,ard-vpn-01.ardoise.example,,,2.6,Low,97,Mitigation,TCP Timestamps Information Disclosure,"TCP Timestamps Information Disclosure.
+  (Exemple fictif généré pour Priora.)","It was detected that the host implements RFC1323/RFC7323.
+
+Packet 1: 1912048204
+Packet 2: 1912049513
+",1.3.6.1.4.1.25623.1.0.990083,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:12:53+01:00,94bbef81-8757-412d-b54b-8b36f3f3d874,Successful exploitation may compromise the host.,Disable TCP timestamps (net.ipv4.tcp_timestamps = 0).,,,"Details:
+TCP Timestamps Information Disclosure
+(OID: 1.3.6.1.4.1.25623.1.0.990083)
+",,,,,,
+192.0.2.11,ard-vpn-01.ardoise.example,,,0.0,Log,70,,OS Detection Consolidation and Reporting,"OS Detection Consolidation and Reporting.
+  (Exemple fictif généré pour Priora.)",,1.3.6.1.4.1.25623.1.0.990043,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:13:53+01:00,bb28cb07-9722-4748-b0d0-7fbfccf7f79e,,,,,"Details:
+OS Detection Consolidation and Reporting
+(OID: 1.3.6.1.4.1.25623.1.0.990043)
+",,,,,,
+192.0.2.11,ard-vpn-01.ardoise.example,443,tcp,0.0,Log,97,,Services,"Services.
+  (Exemple fictif généré pour Priora.)",,1.3.6.1.4.1.25623.1.0.990044,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:14:49+01:00,4e276774-0d24-4546-ab76-9a960f6dd675,,,,,"Details:
+Services
+(OID: 1.3.6.1.4.1.25623.1.0.990044)
+",,,,,,
+192.0.2.20,ard-web-01.ardoise.example,443,tcp,7.5,High,97,VendorFix,Apache HTTP Server < 2.4.58 Multiple Vulnerabilities,"Apache HTTP Server < 2.4.58 Multiple Vulnerabilities.
+  (Exemple fictif généré pour Priora.)","Installed version: 2.4.57
+Fixed version:     2.4.58
+Installation
+path / port:       443/tcp
+",1.3.6.1.4.1.25623.1.0.990003,"CVE-2023-31122,CVE-2023-45802,CVE-2023-43622",0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:15:23+01:00,6f3ca93c-ca12-4815-b407-6c46d09647f6,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+Apache HTTP Server < 2.4.58 Multiple Vulnerabilities
+(OID: 1.3.6.1.4.1.25623.1.0.990003)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+192.0.2.20,ard-web-01.ardoise.example,443,tcp,7.5,High,75,VendorFix,Apache HTTP Server < 2.4.59 Multiple Vulnerabilities,"Apache HTTP Server < 2.4.59 Multiple Vulnerabilities.
+  (Exemple fictif généré pour Priora.)","Installed version: 2.4.58
+Fixed version:     2.4.59
+Installation
+path / port:       443/tcp
+",1.3.6.1.4.1.25623.1.0.990004,"CVE-2024-27316,CVE-2024-24795,CVE-2023-38709",0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:15:49+01:00,ec441368-ed3a-4f7f-a29c-dd7708887d03,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+Apache HTTP Server < 2.4.59 Multiple Vulnerabilities
+(OID: 1.3.6.1.4.1.25623.1.0.990004)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+192.0.2.20,ard-web-01.ardoise.example,443,tcp,7.5,High,97,VendorFix,PHP < 8.2.24 Multiple Vulnerabilities,"PHP < 8.2.24 Multiple Vulnerabilities.
+  (Exemple fictif généré pour Priora.)","Installed version: 8.2.20
+Fixed version:     8.2.24
+Installation
+path / port:       443/tcp
+",1.3.6.1.4.1.25623.1.0.990062,"CVE-2024-8925,CVE-2024-8927,CVE-2024-9026",0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:16:51+01:00,916fe6e9-449f-447c-8ea9-f7678207c411,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+PHP < 8.2.24 Multiple Vulnerabilities
+(OID: 1.3.6.1.4.1.25623.1.0.990062)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+192.0.2.20,ard-web-01.ardoise.example,443,tcp,8.8,High,75,VendorFix,glibc iconv() ISO-2022-CN-EXT Buffer Overflow (CVE-2024-2961) - PHP,"glibc iconv() ISO-2022-CN-EXT Buffer Overflow (CVE-2024-2961) - PHP.
+  (Exemple fictif généré pour Priora.)","The host is vulnerable according to: CVE-2024-2961.
+",1.3.6.1.4.1.25623.1.0.990064,CVE-2024-2961,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:17:52+01:00,1a6cbf8a-660e-406c-a8a2-2b57dbcc1eaf,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+glibc iconv() ISO-2022-CN-EXT Buffer Overflow (CVE-2024-2961) - PHP
+(OID: 1.3.6.1.4.1.25623.1.0.990064)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+192.0.2.20,ard-web-01.ardoise.example,443,tcp,6.1,Medium,75,VendorFix,jQuery < 3.5.0 Multiple XSS Vulnerabilities,"jQuery < 3.5.0 Multiple XSS Vulnerabilities.
+  (Exemple fictif généré pour Priora.)","Installed version: 3.4.1
+Fixed version:     3.5.0
+Installation
+path / port:       443/tcp
+",1.3.6.1.4.1.25623.1.0.990038,"CVE-2020-11022,CVE-2020-11023",0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:18:47+01:00,c36330a1-2e2f-43b2-b339-ed922f52800a,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+jQuery < 3.5.0 Multiple XSS Vulnerabilities
+(OID: 1.3.6.1.4.1.25623.1.0.990038)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+192.0.2.20,ard-web-01.ardoise.example,443,tcp,6.1,Medium,70,VendorFix,"Bootstrap < 3.4.1, 4.x < 4.3.1 XSS Vulnerability","Bootstrap < 3.4.1, 4.x < 4.3.1 XSS Vulnerability.
+  (Exemple fictif généré pour Priora.)","Installed version: 3.3.7
+Fixed version:     3.4.1
+Installation
+path / port:       443/tcp
+",1.3.6.1.4.1.25623.1.0.990012,CVE-2019-8331,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:20:01+01:00,ebb9a7fb-e3aa-4a12-b63b-f13e5892b316,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+Bootstrap < 3.4.1, 4.x < 4.3.1 XSS Vulnerability
+(OID: 1.3.6.1.4.1.25623.1.0.990012)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+192.0.2.20,ard-web-01.ardoise.example,443,tcp,4.3,Medium,75,Mitigation,SSL/TLS: Deprecated TLSv1.0 and TLSv1.1 Protocol Detection,"SSL/TLS: Deprecated TLSv1.0 and TLSv1.1 Protocol Detection.
+  (Exemple fictif généré pour Priora.)","The host is vulnerable according to: CVE-2011-3389, CVE-2015-0204.
+",1.3.6.1.4.1.25623.1.0.990087,"CVE-2011-3389,CVE-2015-0204",0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:20:28+01:00,4b9812fc-b419-4707-b77a-d67268981d69,Successful exploitation may compromise the host.,Disable TLSv1.0 and TLSv1.1 and enable TLSv1.2+.,,,"Details:
+SSL/TLS: Deprecated TLSv1.0 and TLSv1.1 Protocol Detection
+(OID: 1.3.6.1.4.1.25623.1.0.990087)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+192.0.2.20,ard-web-01.ardoise.example,443,tcp,7.5,High,98,Mitigation,SSL/TLS: Report Vulnerable Cipher Suites for HTTPS,"SSL/TLS: Report Vulnerable Cipher Suites for HTTPS.
+  (Exemple fictif généré pour Priora.)","'Vulnerable' cipher suites accepted by this service via the TLSv1.2 protocol:
+
+TLS_RSA_WITH_3DES_EDE_CBC_SHA (SWEET32)
+",1.3.6.1.4.1.25623.1.0.990082,CVE-2016-2183,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:21:35+01:00,528c9969-4573-41ef-8aae-64d3403f42a8,Successful exploitation may compromise the host.,"Disable 64-bit block ciphers (3DES, IDEA).",,,"Details:
+SSL/TLS: Report Vulnerable Cipher Suites for HTTPS
+(OID: 1.3.6.1.4.1.25623.1.0.990082)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+192.0.2.20,ard-web-01.ardoise.example,22,tcp,4.3,Medium,80,Mitigation,Weak Encryption Algorithm(s) Supported (SSH),"Weak Encryption Algorithm(s) Supported (SSH).
+  (Exemple fictif généré pour Priora.)","The remote SSH server supports the following weak client-to-server encryption algorithm(s):
+
+aes128-cbc
+aes256-cbc
+",1.3.6.1.4.1.25623.1.0.990080,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:22:54+01:00,cbc33bc0-a239-4dde-8434-dfd2f8c4411b,Successful exploitation may compromise the host.,Disable the reported weak encryption algorithm(s).,,,"Details:
+Weak Encryption Algorithm(s) Supported (SSH)
+(OID: 1.3.6.1.4.1.25623.1.0.990080)
+",,,,,,
+192.0.2.20,ard-web-01.ardoise.example,22,tcp,5.9,Medium,98,VendorFix,SSH Prefix Truncation Vulnerability (Terrapin Attack),"SSH Prefix Truncation Vulnerability (Terrapin Attack).
+  (Exemple fictif généré pour Priora.)","The host is vulnerable according to: CVE-2023-48795.
+",1.3.6.1.4.1.25623.1.0.990079,CVE-2023-48795,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:23:50+01:00,b65141bb-971b-423c-8438-9352e7aba899,Successful exploitation may compromise the host.,Update the SSH server or disable chacha20-poly1305 and *-etm MACs.,,,"Details:
+SSH Prefix Truncation Vulnerability (Terrapin Attack)
+(OID: 1.3.6.1.4.1.25623.1.0.990079)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+192.0.2.20,ard-web-01.ardoise.example,22,tcp,6.8,Medium,75,VendorFix,OpenSSH < 9.9p2 Multiple Vulnerabilities,"OpenSSH < 9.9p2 Multiple Vulnerabilities.
+  (Exemple fictif généré pour Priora.)","Installed version: 9.6p1
+Fixed version:     9.9p2
+Installation
+path / port:       22/tcp
+",1.3.6.1.4.1.25623.1.0.990053,"CVE-2025-26465,CVE-2025-26466",0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:25:09+01:00,a5af248b-48ac-4f11-9189-0b40008be4f0,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+OpenSSH < 9.9p2 Multiple Vulnerabilities
+(OID: 1.3.6.1.4.1.25623.1.0.990053)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+192.0.2.20,ard-web-01.ardoise.example,22,tcp,8.1,High,97,VendorFix,OpenSSH 8.5p1 - 9.7p1 Signal Handler Race Condition RCE (regreSSHion),"OpenSSH 8.5p1 - 9.7p1 Signal Handler Race Condition RCE (regreSSHion).
+  (Exemple fictif généré pour Priora.)","Installed version: 8.9p1
+Fixed version:     9.8p1
+Installation
+path / port:       22/tcp
+",1.3.6.1.4.1.25623.1.0.990070,CVE-2024-6387,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:26:23+01:00,bbfc2e0c-47f3-4f49-a41c-28fc0b5c54b9,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+OpenSSH 8.5p1 - 9.7p1 Signal Handler Race Condition RCE (regreSSHion)
+(OID: 1.3.6.1.4.1.25623.1.0.990070)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+192.0.2.20,ard-web-01.ardoise.example,443,tcp,7.5,High,97,VendorFix,OpenSSL Multiple Vulnerabilities (20230207),"OpenSSL Multiple Vulnerabilities (20230207).
+  (Exemple fictif généré pour Priora.)","Installed version: 1.1.1s
+Fixed version:     1.1.1t
+Installation
+path / port:       443/tcp
+",1.3.6.1.4.1.25623.1.0.990058,"CVE-2023-0286,CVE-2023-0215,CVE-2022-4304,CVE-2022-4450",0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:27:46+01:00,2e68d279-fcf9-491d-9033-56eb7ad8382b,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+OpenSSL Multiple Vulnerabilities (20230207)
+(OID: 1.3.6.1.4.1.25623.1.0.990058)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+192.0.2.20,ard-web-01.ardoise.example,80,tcp,4.8,Medium,80,Workaround,Cleartext Transmission of Sensitive Information via HTTP,"Cleartext Transmission of Sensitive Information via HTTP.
+  (Exemple fictif généré pour Priora.)","The following input fields were identified (URL:input name):
+
+http://host/login:password
+",1.3.6.1.4.1.25623.1.0.990034,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:28:49+01:00,9cd770db-b8fa-462f-97d7-5e758d3f40a7,Successful exploitation may compromise the host.,Enforce the transmission of sensitive data via an encrypted SSL/TLS connection.,,,"Details:
+Cleartext Transmission of Sensitive Information via HTTP
+(OID: 1.3.6.1.4.1.25623.1.0.990034)
+",,,,,,
+192.0.2.20,ard-web-01.ardoise.example,443,tcp,5.0,Medium,70,Mitigation,SSL/TLS: Certificate Expired,"SSL/TLS: Certificate Expired.
+  (Exemple fictif généré pour Priora.)",,1.3.6.1.4.1.25623.1.0.990013,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:29:39+01:00,879dcb58-59c8-49c7-ab61-b6f4089d07d3,Successful exploitation may compromise the host.,Replace the SSL/TLS certificate by a new one.,,,"Details:
+SSL/TLS: Certificate Expired
+(OID: 1.3.6.1.4.1.25623.1.0.990013)
+",,,,,,
+192.0.2.20,ard-web-01.ardoise.example,,,2.6,Low,80,Mitigation,TCP Timestamps Information Disclosure,"TCP Timestamps Information Disclosure.
+  (Exemple fictif généré pour Priora.)","It was detected that the host implements RFC1323/RFC7323.
+
+Packet 1: 1912048204
+Packet 2: 1912049513
+",1.3.6.1.4.1.25623.1.0.990083,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:29:47+01:00,d5f1899b-8499-413f-9f49-62e3a9195b14,Successful exploitation may compromise the host.,Disable TCP timestamps (net.ipv4.tcp_timestamps = 0).,,,"Details:
+TCP Timestamps Information Disclosure
+(OID: 1.3.6.1.4.1.25623.1.0.990083)
+",,,,,,
+192.0.2.20,ard-web-01.ardoise.example,,,2.1,Low,70,Mitigation,ICMP Timestamp Reply Information Disclosure,"ICMP Timestamp Reply Information Disclosure.
+  (Exemple fictif généré pour Priora.)","The host is vulnerable according to: CVE-1999-0524.
+",1.3.6.1.4.1.25623.1.0.990036,CVE-1999-0524,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:30:52+01:00,bdbaad2f-0263-4d8e-a12b-f048aa6ace31,Successful exploitation may compromise the host.,Disable ICMP timestamp responses.,,,"Details:
+ICMP Timestamp Reply Information Disclosure
+(OID: 1.3.6.1.4.1.25623.1.0.990036)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+192.0.2.20,ard-web-01.ardoise.example,443,tcp,9.1,High,97,VendorFix,Apache HTTP Server < 2.4.60 Multiple Vulnerabilities,"Apache HTTP Server < 2.4.60 Multiple Vulnerabilities.
+  (Exemple fictif généré pour Priora.)","Installed version: 2.4.59
+Fixed version:     2.4.62
+Installation
+path / port:       443/tcp
+",1.3.6.1.4.1.25623.1.0.990005,"CVE-2024-38474,CVE-2024-38475,CVE-2024-38476,CVE-2024-38477,CVE-2024-39573,CVE-2024-38472,CVE-2024-40898",0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:32:14+01:00,3dbb611e-91e5-45c3-905a-f7c6ba6b4add,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+Apache HTTP Server < 2.4.60 Multiple Vulnerabilities
+(OID: 1.3.6.1.4.1.25623.1.0.990005)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+192.0.2.20,ard-web-01.ardoise.example,,,0.0,Log,70,,CPE Inventory,"CPE Inventory.
+  (Exemple fictif généré pour Priora.)",,1.3.6.1.4.1.25623.1.0.990042,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:33:36+01:00,272998b7-107f-4daf-85f9-ff142b77971f,,,,,"Details:
+CPE Inventory
+(OID: 1.3.6.1.4.1.25623.1.0.990042)
+",,,,,,
+192.0.2.20,ard-web-01.ardoise.example,,,0.0,Log,80,,Traceroute,"Traceroute.
+  (Exemple fictif généré pour Priora.)",,1.3.6.1.4.1.25623.1.0.990045,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:34:44+01:00,87a7be36-3b0f-4156-bcfa-cd046be89cf8,,,,,"Details:
+Traceroute
+(OID: 1.3.6.1.4.1.25623.1.0.990045)
+",,,,,,
+192.0.2.21,ard-web-02.ardoise.example,443,tcp,7.5,High,75,VendorFix,Apache HTTP Server < 2.4.59 Multiple Vulnerabilities,"Apache HTTP Server < 2.4.59 Multiple Vulnerabilities.
+  (Exemple fictif généré pour Priora.)","Installed version: 2.4.58
+Fixed version:     2.4.59
+Installation
+path / port:       443/tcp
+",1.3.6.1.4.1.25623.1.0.990004,"CVE-2024-27316,CVE-2024-24795,CVE-2023-38709",0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:35:04+01:00,1a80fc48-c04e-4ae8-a1a5-30ad254a55c0,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+Apache HTTP Server < 2.4.59 Multiple Vulnerabilities
+(OID: 1.3.6.1.4.1.25623.1.0.990004)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+192.0.2.21,ard-web-02.ardoise.example,443,tcp,9.8,High,70,VendorFix,"PHP < 8.1.29, 8.2.x < 8.2.20, 8.3.x < 8.3.8 Argument Injection (CVE-2024-4577) - Windows","PHP < 8.1.29, 8.2.x < 8.2.20, 8.3.x < 8.3.8 Argument Injection (CVE-2024-4577) - Windows.
+  (Exemple fictif généré pour Priora.)","Installed version: 8.2.12
+Fixed version:     8.2.20
+Installation
+path / port:       443/tcp
+",1.3.6.1.4.1.25623.1.0.990063,CVE-2024-4577,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:35:27+01:00,5b4dca7e-8e47-4f9c-9b75-86760b4a3536,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+PHP < 8.1.29, 8.2.x < 8.2.20, 8.3.x < 8.3.8 Argument Injection (CVE-2024-4577) - Windows
+(OID: 1.3.6.1.4.1.25623.1.0.990063)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+192.0.2.21,ard-web-02.ardoise.example,443,tcp,6.1,Medium,75,VendorFix,jQuery < 3.4.0 Multiple Vulnerabilities,"jQuery < 3.4.0 Multiple Vulnerabilities.
+  (Exemple fictif généré pour Priora.)","Installed version: 1.12.4
+Fixed version:     3.4.0
+Installation
+path / port:       443/tcp
+",1.3.6.1.4.1.25623.1.0.990039,"CVE-2019-11358,CVE-2015-9251",0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:35:53+01:00,0f5c58c4-add9-4bac-ab76-87ebc11a158b,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+jQuery < 3.4.0 Multiple Vulnerabilities
+(OID: 1.3.6.1.4.1.25623.1.0.990039)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+192.0.2.21,ard-web-02.ardoise.example,443,tcp,6.1,Medium,70,VendorFix,jQuery UI < 1.13.0 XSS Vulnerability,"jQuery UI < 1.13.0 XSS Vulnerability.
+  (Exemple fictif généré pour Priora.)","Installed version: 1.12.1
+Fixed version:     1.13.0
+Installation
+path / port:       443/tcp
+",1.3.6.1.4.1.25623.1.0.990040,CVE-2021-41184,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:36:14+01:00,7c36ed5c-018a-4205-a175-440ed790c97e,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+jQuery UI < 1.13.0 XSS Vulnerability
+(OID: 1.3.6.1.4.1.25623.1.0.990040)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+192.0.2.21,ard-web-02.ardoise.example,443,tcp,4.3,Medium,80,Mitigation,SSL/TLS: Deprecated TLSv1.0 and TLSv1.1 Protocol Detection,"SSL/TLS: Deprecated TLSv1.0 and TLSv1.1 Protocol Detection.
+  (Exemple fictif généré pour Priora.)","The host is vulnerable according to: CVE-2011-3389, CVE-2015-0204.
+",1.3.6.1.4.1.25623.1.0.990087,"CVE-2011-3389,CVE-2015-0204",0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:37:16+01:00,0ac59f76-8e95-4d92-84eb-80497276b349,Successful exploitation may compromise the host.,Disable TLSv1.0 and TLSv1.1 and enable TLSv1.2+.,,,"Details:
+SSL/TLS: Deprecated TLSv1.0 and TLSv1.1 Protocol Detection
+(OID: 1.3.6.1.4.1.25623.1.0.990087)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+192.0.2.21,ard-web-02.ardoise.example,3389,tcp,4.8,Medium,70,Mitigation,Microsoft Remote Desktop Protocol (RDP) Network Level Authentication (NLA) Missing,"Microsoft Remote Desktop Protocol (RDP) Network Level Authentication (NLA) Missing.
+  (Exemple fictif généré pour Priora.)",,1.3.6.1.4.1.25623.1.0.990069,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:37:30+01:00,d00fc9aa-025e-4d9f-90ba-d0669f28f43e,Successful exploitation may compromise the host.,Enable Network Level Authentication (NLA).,,,"Details:
+Microsoft Remote Desktop Protocol (RDP) Network Level Authentication (NLA) Missing
+(OID: 1.3.6.1.4.1.25623.1.0.990069)
+",,,,,,
+192.0.2.21,ard-web-02.ardoise.example,,,9.8,High,75,VendorFix,Microsoft Windows TCP/IP IPv6 RCE Vulnerability,"Microsoft Windows TCP/IP IPv6 RCE Vulnerability.
+  (Exemple fictif généré pour Priora.)","The host is vulnerable according to: CVE-2024-38063.
+",1.3.6.1.4.1.25623.1.0.990084,CVE-2024-38063,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:38:08+01:00,64237c4e-9835-480b-abbd-d59f622c3730,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+Microsoft Windows TCP/IP IPv6 RCE Vulnerability
+(OID: 1.3.6.1.4.1.25623.1.0.990084)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+192.0.2.21,ard-web-02.ardoise.example,,,2.6,Low,97,Mitigation,TCP Timestamps Information Disclosure,"TCP Timestamps Information Disclosure.
+  (Exemple fictif généré pour Priora.)","It was detected that the host implements RFC1323/RFC7323.
+
+Packet 1: 1912048204
+Packet 2: 1912049513
+",1.3.6.1.4.1.25623.1.0.990083,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:38:15+01:00,63460757-7d22-4010-aa04-ba316782c26f,Successful exploitation may compromise the host.,Disable TCP timestamps (net.ipv4.tcp_timestamps = 0).,,,"Details:
+TCP Timestamps Information Disclosure
+(OID: 1.3.6.1.4.1.25623.1.0.990083)
+",,,,,,
+192.0.2.21,ard-web-02.ardoise.example,443,tcp,9.1,High,75,VendorFix,Apache HTTP Server < 2.4.60 Multiple Vulnerabilities,"Apache HTTP Server < 2.4.60 Multiple Vulnerabilities.
+  (Exemple fictif généré pour Priora.)","Installed version: 2.4.59
+Fixed version:     2.4.62
+Installation
+path / port:       443/tcp
+",1.3.6.1.4.1.25623.1.0.990005,"CVE-2024-38474,CVE-2024-38475,CVE-2024-38476,CVE-2024-38477,CVE-2024-39573,CVE-2024-38472,CVE-2024-40898",0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:39:21+01:00,88cfc4d7-bdd1-43cf-b55d-ec036addbf36,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+Apache HTTP Server < 2.4.60 Multiple Vulnerabilities
+(OID: 1.3.6.1.4.1.25623.1.0.990005)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+192.0.2.21,ard-web-02.ardoise.example,,,0.0,Log,98,,Traceroute,"Traceroute.
+  (Exemple fictif généré pour Priora.)",,1.3.6.1.4.1.25623.1.0.990045,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:39:38+01:00,99ce9077-9535-4f01-b4ce-bee02b5ca01c,,,,,"Details:
+Traceroute
+(OID: 1.3.6.1.4.1.25623.1.0.990045)
+",,,,,,
+192.0.2.21,ard-web-02.ardoise.example,443,tcp,0.0,Log,70,,Services,"Services.
+  (Exemple fictif généré pour Priora.)",,1.3.6.1.4.1.25623.1.0.990044,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:40:59+01:00,947699f4-c5a0-4ba4-978e-d20029713ff9,,,,,"Details:
+Services
+(OID: 1.3.6.1.4.1.25623.1.0.990044)
+",,,,,,
+192.0.2.25,ard-mail-01.ardoise.example,443,tcp,8.8,High,70,VendorFix,Microsoft Exchange Server Multiple Vulnerabilities (ProxyNotShell),"Microsoft Exchange Server Multiple Vulnerabilities (ProxyNotShell).
+  (Exemple fictif généré pour Priora.)","The host is vulnerable according to: CVE-2022-41040, CVE-2022-41082.
+",1.3.6.1.4.1.25623.1.0.990067,"CVE-2022-41040,CVE-2022-41082",0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:41:07+01:00,e6715719-7cf8-417c-b704-74a7e618ab68,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+Microsoft Exchange Server Multiple Vulnerabilities (ProxyNotShell)
+(OID: 1.3.6.1.4.1.25623.1.0.990067)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+192.0.2.25,ard-mail-01.ardoise.example,445,tcp,9.8,High,75,VendorFix,Microsoft Windows Multiple Vulnerabilities (KB5062557),"Microsoft Windows Multiple Vulnerabilities (KB5062557).
+  (Exemple fictif généré pour Priora.)","Vulnerable range:  10.0.17763.0 - 10.0.17763.7557
+File checked:      C:\Windows\system32\Ntoskrnl.exe
+File version:      10.0.17763.7434
+",1.3.6.1.4.1.25623.1.0.990090,"CVE-2025-49659,CVE-2025-48823,CVE-2025-49684,CVE-2025-49668,CVE-2025-49744,CVE-2025-49683,CVE-2025-49663,CVE-2025-49725,CVE-2025-49675,CVE-2025-49732,CVE-2025-49722,CVE-2025-49669,CVE-2025-48822,CVE-2025-49740,CVE-2025-49729,CVE-2025-49679,CVE-2025-49667,CVE-2025-49666,CVE-2025-48819,CVE-2025-49742,CVE-2025-49733,CVE-2025-49727,CVE-2025-49680,CVE-2025-49678,CVE-2025-48816,CVE-2025-49673,CVE-2025-49665,CVE-2025-49660,CVE-2025-48821,CVE-2025-48818,CVE-2025-48811,CVE-2025-48806,CVE-2025-48001,CVE-2025-47982,CVE-2025-49753,CVE-2025-49686,CVE-2025-47999,CVE-2025-49730,CVE-2025-49724,CVE-2025-49685,CVE-2025-49681,CVE-2025-49664,CVE-2025-48820,CVE-2025-48817,CVE-2025-48815,CVE-2025-48814,CVE-2025-48808,CVE-2025-48805,CVE-2025-48804,CVE-2025-48803,CVE-2025-48800,CVE-2025-48799,CVE-2025-48003,CVE-2025-48000,CVE-2025-47998,CVE-2025-47996,CVE-2025-47981,CVE-2025-47980,CVE-2025-47975,CVE-2025-47973,CVE-2025-49760,CVE-2025-49726,CVE-2025-49723,CVE-2025-49721,CVE-2025-49716,CVE-2025-36350,CVE-2025-36357,CVE-2025-47991,CVE-2025-49691,CVE-2025-49690,CVE-2025-49689,CVE-2025-49688,CVE-2025-49687,CVE-2025-49676,CVE-2025-49674,CVE-2025-49672,CVE-2025-49671,CVE-2025-49670,CVE-2025-49661,CVE-2025-49658,CVE-2025-49657,CVE-2025-48824,CVE-2025-47987,CVE-2025-47986,CVE-2025-47985,CVE-2025-47984,CVE-2025-47976,CVE-2025-47972,CVE-2025-47971,CVE-2025-47159,CVE-2025-48807,CVE-2025-53789,CVE-2025-49757",0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:42:34+01:00,e9c88449-1aa1-46c3-b276-0f76f5150c89,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+Microsoft Windows Multiple Vulnerabilities (KB5062557)
+(OID: 1.3.6.1.4.1.25623.1.0.990090)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+192.0.2.25,ard-mail-01.ardoise.example,443,tcp,4.3,Medium,80,Mitigation,SSL/TLS: Deprecated TLSv1.0 and TLSv1.1 Protocol Detection,"SSL/TLS: Deprecated TLSv1.0 and TLSv1.1 Protocol Detection.
+  (Exemple fictif généré pour Priora.)","The host is vulnerable according to: CVE-2011-3389, CVE-2015-0204.
+",1.3.6.1.4.1.25623.1.0.990087,"CVE-2011-3389,CVE-2015-0204",0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:43:36+01:00,959eab5d-d00b-4b4f-8e1f-0ef32d735bac,Successful exploitation may compromise the host.,Disable TLSv1.0 and TLSv1.1 and enable TLSv1.2+.,,,"Details:
+SSL/TLS: Deprecated TLSv1.0 and TLSv1.1 Protocol Detection
+(OID: 1.3.6.1.4.1.25623.1.0.990087)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+192.0.2.25,ard-mail-01.ardoise.example,443,tcp,7.5,High,98,Mitigation,SSL/TLS: Report Vulnerable Cipher Suites for HTTPS,"SSL/TLS: Report Vulnerable Cipher Suites for HTTPS.
+  (Exemple fictif généré pour Priora.)","'Vulnerable' cipher suites accepted by this service via the TLSv1.2 protocol:
+
+TLS_RSA_WITH_3DES_EDE_CBC_SHA (SWEET32)
+",1.3.6.1.4.1.25623.1.0.990082,CVE-2016-2183,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:45:00+01:00,3491ba73-9ad9-4a40-8526-9b65d53c016d,Successful exploitation may compromise the host.,"Disable 64-bit block ciphers (3DES, IDEA).",,,"Details:
+SSL/TLS: Report Vulnerable Cipher Suites for HTTPS
+(OID: 1.3.6.1.4.1.25623.1.0.990082)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+192.0.2.25,ard-mail-01.ardoise.example,3389,tcp,4.8,Medium,70,Mitigation,Microsoft Remote Desktop Protocol (RDP) Network Level Authentication (NLA) Missing,"Microsoft Remote Desktop Protocol (RDP) Network Level Authentication (NLA) Missing.
+  (Exemple fictif généré pour Priora.)",,1.3.6.1.4.1.25623.1.0.990069,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:46:03+01:00,07a36033-f5dd-4f32-a7c3-bccdcb414f5c,Successful exploitation may compromise the host.,Enable Network Level Authentication (NLA).,,,"Details:
+Microsoft Remote Desktop Protocol (RDP) Network Level Authentication (NLA) Missing
+(OID: 1.3.6.1.4.1.25623.1.0.990069)
+",,,,,,
+192.0.2.25,ard-mail-01.ardoise.example,,,2.6,Low,98,Mitigation,TCP Timestamps Information Disclosure,"TCP Timestamps Information Disclosure.
+  (Exemple fictif généré pour Priora.)","It was detected that the host implements RFC1323/RFC7323.
+
+Packet 1: 1912048204
+Packet 2: 1912049513
+",1.3.6.1.4.1.25623.1.0.990083,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:47:08+01:00,64a65dd1-8f1e-4703-bca7-55e16ebd8c6e,Successful exploitation may compromise the host.,Disable TCP timestamps (net.ipv4.tcp_timestamps = 0).,,,"Details:
+TCP Timestamps Information Disclosure
+(OID: 1.3.6.1.4.1.25623.1.0.990083)
+",,,,,,
+192.0.2.25,ard-mail-01.ardoise.example,443,tcp,5.0,Medium,70,Mitigation,SSL/TLS: Certificate Expired,"SSL/TLS: Certificate Expired.
+  (Exemple fictif généré pour Priora.)",,1.3.6.1.4.1.25623.1.0.990013,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:48:28+01:00,6f128296-154f-45ff-b83a-c4db0bdc9a79,Successful exploitation may compromise the host.,Replace the SSL/TLS certificate by a new one.,,,"Details:
+SSL/TLS: Certificate Expired
+(OID: 1.3.6.1.4.1.25623.1.0.990013)
+",,,,,,
+192.0.2.25,ard-mail-01.ardoise.example,,,0.0,Log,75,,Traceroute,"Traceroute.
+  (Exemple fictif généré pour Priora.)",,1.3.6.1.4.1.25623.1.0.990045,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:49:31+01:00,37a62132-748b-4e03-ae2d-a2c7135c1956,,,,,"Details:
+Traceroute
+(OID: 1.3.6.1.4.1.25623.1.0.990045)
+",,,,,,
+192.0.2.25,ard-mail-01.ardoise.example,,,0.0,Log,80,,CPE Inventory,"CPE Inventory.
+  (Exemple fictif généré pour Priora.)",,1.3.6.1.4.1.25623.1.0.990042,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:51:00+01:00,6651507e-845b-4fb4-b495-a0e0e57ab3f5,,,,,"Details:
+CPE Inventory
+(OID: 1.3.6.1.4.1.25623.1.0.990042)
+",,,,,,
+192.0.2.30,ard-ftp-01.ardoise.example,443,tcp,9.8,High,98,VendorFix,Progress MOVEit Transfer SQL Injection Vulnerability,"Progress MOVEit Transfer SQL Injection Vulnerability.
+  (Exemple fictif généré pour Priora.)","Installed version: 2023.0.0
+Fixed version:     None
+Installation
+path / port:       443/tcp
+",1.3.6.1.4.1.25623.1.0.990047,CVE-2023-34362,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:51:20+01:00,3992a1d8-f31c-4fc2-b2b0-46cd17cf152e,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+Progress MOVEit Transfer SQL Injection Vulnerability
+(OID: 1.3.6.1.4.1.25623.1.0.990047)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+192.0.2.30,ard-ftp-01.ardoise.example,21,tcp,6.4,Medium,80,Mitigation,Anonymous FTP Login Reporting,"Anonymous FTP Login Reporting.
+  (Exemple fictif généré pour Priora.)","The host is vulnerable according to: CVE-1999-0497.
+",1.3.6.1.4.1.25623.1.0.990002,CVE-1999-0497,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:51:52+01:00,e3b982dc-606e-4dd1-a3a7-6ca421b51d49,Successful exploitation may compromise the host.,"If you do not want to share files, you should disable anonymous logins.",,,"Details:
+Anonymous FTP Login Reporting
+(OID: 1.3.6.1.4.1.25623.1.0.990002)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+192.0.2.30,ard-ftp-01.ardoise.example,21,tcp,4.8,Medium,75,Mitigation,FTP Unencrypted Cleartext Login,"FTP Unencrypted Cleartext Login.
+  (Exemple fictif généré pour Priora.)",,1.3.6.1.4.1.25623.1.0.990030,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:52:02+01:00,fcf5a012-be0c-4ba7-a4db-d9400c6feab3,Successful exploitation may compromise the host.,Enable FTPS or enforce the connection via the 'AUTH TLS' command.,,,"Details:
+FTP Unencrypted Cleartext Login
+(OID: 1.3.6.1.4.1.25623.1.0.990030)
+",,,,,,
+192.0.2.30,ard-ftp-01.ardoise.example,443,tcp,4.3,Medium,80,Mitigation,SSL/TLS: Deprecated TLSv1.0 and TLSv1.1 Protocol Detection,"SSL/TLS: Deprecated TLSv1.0 and TLSv1.1 Protocol Detection.
+  (Exemple fictif généré pour Priora.)","The host is vulnerable according to: CVE-2011-3389, CVE-2015-0204.
+",1.3.6.1.4.1.25623.1.0.990087,"CVE-2011-3389,CVE-2015-0204",0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:52:21+01:00,04a5887a-a736-481e-b6e3-b602299e33ee,Successful exploitation may compromise the host.,Disable TLSv1.0 and TLSv1.1 and enable TLSv1.2+.,,,"Details:
+SSL/TLS: Deprecated TLSv1.0 and TLSv1.1 Protocol Detection
+(OID: 1.3.6.1.4.1.25623.1.0.990087)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+192.0.2.30,ard-ftp-01.ardoise.example,,,9.8,High,80,VendorFix,Microsoft Windows TCP/IP IPv6 RCE Vulnerability,"Microsoft Windows TCP/IP IPv6 RCE Vulnerability.
+  (Exemple fictif généré pour Priora.)","The host is vulnerable according to: CVE-2024-38063.
+",1.3.6.1.4.1.25623.1.0.990084,CVE-2024-38063,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:52:26+01:00,424518d5-e9b6-418c-a69c-356ac631c025,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+Microsoft Windows TCP/IP IPv6 RCE Vulnerability
+(OID: 1.3.6.1.4.1.25623.1.0.990084)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+192.0.2.30,ard-ftp-01.ardoise.example,,,2.6,Low,70,Mitigation,TCP Timestamps Information Disclosure,"TCP Timestamps Information Disclosure.
+  (Exemple fictif généré pour Priora.)","It was detected that the host implements RFC1323/RFC7323.
+
+Packet 1: 1912048204
+Packet 2: 1912049513
+",1.3.6.1.4.1.25623.1.0.990083,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:53:48+01:00,4e6d25e7-7c86-49bc-a57a-a17d30ea20c3,Successful exploitation may compromise the host.,Disable TCP timestamps (net.ipv4.tcp_timestamps = 0).,,,"Details:
+TCP Timestamps Information Disclosure
+(OID: 1.3.6.1.4.1.25623.1.0.990083)
+",,,,,,
+192.0.2.30,ard-ftp-01.ardoise.example,,,0.0,Log,80,,CPE Inventory,"CPE Inventory.
+  (Exemple fictif généré pour Priora.)",,1.3.6.1.4.1.25623.1.0.990042,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:54:17+01:00,21314453-7c42-405f-8b88-82a2f4bab53b,,,,,"Details:
+CPE Inventory
+(OID: 1.3.6.1.4.1.25623.1.0.990042)
+",,,,,,
+192.0.2.30,ard-ftp-01.ardoise.example,443,tcp,0.0,Log,80,,Services,"Services.
+  (Exemple fictif généré pour Priora.)",,1.3.6.1.4.1.25623.1.0.990044,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:54:37+01:00,91156758-ff31-4bfe-9203-1b5fe8014fe0,,,,,"Details:
+Services
+(OID: 1.3.6.1.4.1.25623.1.0.990044)
+",,,,,,
+192.0.2.40,ard-proxy-01.ardoise.example,443,tcp,4.7,Medium,70,VendorFix,nginx < 1.27.1 ngx_http_mp4_module DoS Vulnerability,"nginx < 1.27.1 ngx_http_mp4_module DoS Vulnerability.
+  (Exemple fictif généré pour Priora.)","Installed version: 1.24.0
+Fixed version:     1.27.1
+Installation
+path / port:       443/tcp
+",1.3.6.1.4.1.25623.1.0.990052,CVE-2024-7347,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:55:17+01:00,834b595b-0522-49c0-a029-d0ff23659697,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+nginx < 1.27.1 ngx_http_mp4_module DoS Vulnerability
+(OID: 1.3.6.1.4.1.25623.1.0.990052)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+192.0.2.40,ard-proxy-01.ardoise.example,443,tcp,7.5,High,98,VendorFix,HTTP/2 Rapid Reset DoS Vulnerability,"HTTP/2 Rapid Reset DoS Vulnerability.
+  (Exemple fictif généré pour Priora.)","The host is vulnerable according to: CVE-2023-44487.
+",1.3.6.1.4.1.25623.1.0.990033,CVE-2023-44487,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:56:01+01:00,ef7dc080-f29f-484a-88cb-e4568b6824d6,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+HTTP/2 Rapid Reset DoS Vulnerability
+(OID: 1.3.6.1.4.1.25623.1.0.990033)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+192.0.2.40,ard-proxy-01.ardoise.example,443,tcp,7.5,High,98,VendorFix,OpenSSL Infinite Loop DoS Vulnerability (CVE-2022-0778),"OpenSSL Infinite Loop DoS Vulnerability (CVE-2022-0778).
+  (Exemple fictif généré pour Priora.)","Installed version: 1.1.1l
+Fixed version:     1.1.1n
+Installation
+path / port:       443/tcp
+",1.3.6.1.4.1.25623.1.0.990060,CVE-2022-0778,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:56:06+01:00,ef0b5136-1585-49f1-b5c3-90a6a8578f95,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+OpenSSL Infinite Loop DoS Vulnerability (CVE-2022-0778)
+(OID: 1.3.6.1.4.1.25623.1.0.990060)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+192.0.2.40,ard-proxy-01.ardoise.example,22,tcp,4.3,Medium,70,Mitigation,Weak Encryption Algorithm(s) Supported (SSH),"Weak Encryption Algorithm(s) Supported (SSH).
+  (Exemple fictif généré pour Priora.)","The remote SSH server supports the following weak client-to-server encryption algorithm(s):
+
+aes128-cbc
+aes256-cbc
+",1.3.6.1.4.1.25623.1.0.990080,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:56:42+01:00,a7c7cc78-b594-4bfd-a7fd-2347c349df0b,Successful exploitation may compromise the host.,Disable the reported weak encryption algorithm(s).,,,"Details:
+Weak Encryption Algorithm(s) Supported (SSH)
+(OID: 1.3.6.1.4.1.25623.1.0.990080)
+",,,,,,
+192.0.2.40,ard-proxy-01.ardoise.example,22,tcp,2.6,Low,75,Mitigation,Weak MAC Algorithm(s) Supported (SSH),"Weak MAC Algorithm(s) Supported (SSH).
+  (Exemple fictif généré pour Priora.)","hmac-md5
+hmac-sha1-96
+",1.3.6.1.4.1.25623.1.0.990081,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:57:15+01:00,b0571c7a-c519-47d6-ba70-5dd2a16792c8,Successful exploitation may compromise the host.,Disable the reported weak MAC algorithm(s).,,,"Details:
+Weak MAC Algorithm(s) Supported (SSH)
+(OID: 1.3.6.1.4.1.25623.1.0.990081)
+",,,,,,
+192.0.2.40,ard-proxy-01.ardoise.example,22,tcp,5.9,Medium,98,VendorFix,SSH Prefix Truncation Vulnerability (Terrapin Attack),"SSH Prefix Truncation Vulnerability (Terrapin Attack).
+  (Exemple fictif généré pour Priora.)","The host is vulnerable according to: CVE-2023-48795.
+",1.3.6.1.4.1.25623.1.0.990079,CVE-2023-48795,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:58:37+01:00,50174676-15ee-43a2-98dc-a1e42c890faa,Successful exploitation may compromise the host.,Update the SSH server or disable chacha20-poly1305 and *-etm MACs.,,,"Details:
+SSH Prefix Truncation Vulnerability (Terrapin Attack)
+(OID: 1.3.6.1.4.1.25623.1.0.990079)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+192.0.2.40,ard-proxy-01.ardoise.example,22,tcp,5.3,Medium,80,VendorFix,OpenSSH <= 7.7 User Enumeration Vulnerability,"OpenSSH <= 7.7 User Enumeration Vulnerability.
+  (Exemple fictif généré pour Priora.)","Installed version: 7.4
+Fixed version:     7.8
+Installation
+path / port:       22/tcp
+",1.3.6.1.4.1.25623.1.0.990055,CVE-2018-15473,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T21:59:52+01:00,7bf87631-bad3-445f-b160-86deaa6693f3,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+OpenSSH <= 7.7 User Enumeration Vulnerability
+(OID: 1.3.6.1.4.1.25623.1.0.990055)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+192.0.2.40,ard-proxy-01.ardoise.example,22,tcp,7.0,High,98,VendorFix,OpenSSH 6.2 - 8.7 Privilege Escalation Vulnerability,"OpenSSH 6.2 - 8.7 Privilege Escalation Vulnerability.
+  (Exemple fictif généré pour Priora.)","Installed version: 8.2p1
+Fixed version:     8.8
+Installation
+path / port:       22/tcp
+",1.3.6.1.4.1.25623.1.0.990057,CVE-2021-41617,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:00:51+01:00,e9be5432-6225-4c56-8189-15f6fdaa7840,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+OpenSSH 6.2 - 8.7 Privilege Escalation Vulnerability
+(OID: 1.3.6.1.4.1.25623.1.0.990057)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+192.0.2.40,ard-proxy-01.ardoise.example,,,2.6,Low,80,Mitigation,TCP Timestamps Information Disclosure,"TCP Timestamps Information Disclosure.
+  (Exemple fictif généré pour Priora.)","It was detected that the host implements RFC1323/RFC7323.
+
+Packet 1: 1912048204
+Packet 2: 1912049513
+",1.3.6.1.4.1.25623.1.0.990083,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:01:07+01:00,ce925873-ac95-4168-ab64-75bb662e8952,Successful exploitation may compromise the host.,Disable TCP timestamps (net.ipv4.tcp_timestamps = 0).,,,"Details:
+TCP Timestamps Information Disclosure
+(OID: 1.3.6.1.4.1.25623.1.0.990083)
+",,,,,,
+192.0.2.40,ard-proxy-01.ardoise.example,443,tcp,0.0,Log,97,,Services,"Services.
+  (Exemple fictif généré pour Priora.)",,1.3.6.1.4.1.25623.1.0.990044,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:02:08+01:00,4d846e05-5014-400d-b550-ef54653f4d41,,,,,"Details:
+Services
+(OID: 1.3.6.1.4.1.25623.1.0.990044)
+",,,,,,
+192.0.2.40,ard-proxy-01.ardoise.example,,,0.0,Log,98,,OS Detection Consolidation and Reporting,"OS Detection Consolidation and Reporting.
+  (Exemple fictif généré pour Priora.)",,1.3.6.1.4.1.25623.1.0.990043,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:03:09+01:00,6406ae25-b447-46b0-89a3-41370e98a5c7,,,,,"Details:
+OS Detection Consolidation and Reporting
+(OID: 1.3.6.1.4.1.25623.1.0.990043)
+",,,,,,
+198.51.100.5,ard-dc-01.ardoise.example,445,tcp,8.8,High,97,VendorFix,Microsoft Active Directory Domain Services EoP (Certifried),"Microsoft Active Directory Domain Services EoP (Certifried).
+  (Exemple fictif généré pour Priora.)","The host is vulnerable according to: CVE-2022-26923.
+",1.3.6.1.4.1.25623.1.0.990015,CVE-2022-26923,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:03:46+01:00,c1207edc-60d9-4cfe-87e1-d6544dd8e9d8,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+Microsoft Active Directory Domain Services EoP (Certifried)
+(OID: 1.3.6.1.4.1.25623.1.0.990015)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+198.51.100.5,ard-dc-01.ardoise.example,445,tcp,5.0,Medium,75,Mitigation,Microsoft Windows SMBv1 Protocol Enabled,"Microsoft Windows SMBv1 Protocol Enabled.
+  (Exemple fictif généré pour Priora.)",,1.3.6.1.4.1.25623.1.0.990075,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:03:52+01:00,e0deb6a5-7373-4ca1-8daa-4887d1da6d2e,Successful exploitation may compromise the host.,Disable the SMBv1 protocol.,,,"Details:
+Microsoft Windows SMBv1 Protocol Enabled
+(OID: 1.3.6.1.4.1.25623.1.0.990075)
+",,,,,,
+198.51.100.5,ard-dc-01.ardoise.example,3389,tcp,4.8,Medium,75,Mitigation,Microsoft Remote Desktop Protocol (RDP) Network Level Authentication (NLA) Missing,"Microsoft Remote Desktop Protocol (RDP) Network Level Authentication (NLA) Missing.
+  (Exemple fictif généré pour Priora.)",,1.3.6.1.4.1.25623.1.0.990069,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:04:21+01:00,f235fd2a-29b4-4c3e-acef-22ee7935d11e,Successful exploitation may compromise the host.,Enable Network Level Authentication (NLA).,,,"Details:
+Microsoft Remote Desktop Protocol (RDP) Network Level Authentication (NLA) Missing
+(OID: 1.3.6.1.4.1.25623.1.0.990069)
+",,,,,,
+198.51.100.5,ard-dc-01.ardoise.example,,,2.6,Low,75,Mitigation,TCP Timestamps Information Disclosure,"TCP Timestamps Information Disclosure.
+  (Exemple fictif généré pour Priora.)","It was detected that the host implements RFC1323/RFC7323.
+
+Packet 1: 1912048204
+Packet 2: 1912049513
+",1.3.6.1.4.1.25623.1.0.990083,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:05:40+01:00,c4d070b6-3b6e-42ed-9e9d-a7a0510a31a0,Successful exploitation may compromise the host.,Disable TCP timestamps (net.ipv4.tcp_timestamps = 0).,,,"Details:
+TCP Timestamps Information Disclosure
+(OID: 1.3.6.1.4.1.25623.1.0.990083)
+",,,,,,
+198.51.100.5,ard-dc-01.ardoise.example,,,0.0,Log,97,,OS Detection Consolidation and Reporting,"OS Detection Consolidation and Reporting.
+  (Exemple fictif généré pour Priora.)",,1.3.6.1.4.1.25623.1.0.990043,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:06:27+01:00,2f86ef93-f87e-4037-ad41-10b86e564e39,,,,,"Details:
+OS Detection Consolidation and Reporting
+(OID: 1.3.6.1.4.1.25623.1.0.990043)
+",,,,,,
+198.51.100.5,ard-dc-01.ardoise.example,,,0.0,Log,98,,Traceroute,"Traceroute.
+  (Exemple fictif généré pour Priora.)",,1.3.6.1.4.1.25623.1.0.990045,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:06:57+01:00,d92e1b2b-635e-4715-9d46-7d05424c4ac2,,,,,"Details:
+Traceroute
+(OID: 1.3.6.1.4.1.25623.1.0.990045)
+",,,,,,
+198.51.100.6,ard-dc-02.ardoise.example,445,tcp,10.0,High,75,VendorFix,Microsoft Windows Netlogon Elevation of Privilege Vulnerability (Zerologon),"Microsoft Windows Netlogon Elevation of Privilege Vulnerability (Zerologon).
+  (Exemple fictif généré pour Priora.)","The host is vulnerable according to: CVE-2020-1472.
+",1.3.6.1.4.1.25623.1.0.990091,CVE-2020-1472,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:07:15+01:00,74bf91ba-1b0e-49cb-a4a0-685811bf8f00,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+Microsoft Windows Netlogon Elevation of Privilege Vulnerability (Zerologon)
+(OID: 1.3.6.1.4.1.25623.1.0.990091)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+198.51.100.6,ard-dc-02.ardoise.example,445,tcp,8.8,High,80,VendorFix,Microsoft Windows Print Spooler RCE Vulnerability (PrintNightmare),"Microsoft Windows Print Spooler RCE Vulnerability (PrintNightmare).
+  (Exemple fictif généré pour Priora.)","The host is vulnerable according to: CVE-2021-34527, CVE-2021-1675.
+",1.3.6.1.4.1.25623.1.0.990065,"CVE-2021-34527,CVE-2021-1675",0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:08:22+01:00,0db60cbc-3bfa-40e6-8a38-73299fbeaec0,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+Microsoft Windows Print Spooler RCE Vulnerability (PrintNightmare)
+(OID: 1.3.6.1.4.1.25623.1.0.990065)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+198.51.100.6,ard-dc-02.ardoise.example,3389,tcp,4.8,Medium,70,Mitigation,Microsoft Remote Desktop Protocol (RDP) Network Level Authentication (NLA) Missing,"Microsoft Remote Desktop Protocol (RDP) Network Level Authentication (NLA) Missing.
+  (Exemple fictif généré pour Priora.)",,1.3.6.1.4.1.25623.1.0.990069,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:09:40+01:00,872f7e35-8cef-4350-8c37-88df8ece4c80,Successful exploitation may compromise the host.,Enable Network Level Authentication (NLA).,,,"Details:
+Microsoft Remote Desktop Protocol (RDP) Network Level Authentication (NLA) Missing
+(OID: 1.3.6.1.4.1.25623.1.0.990069)
+",,,,,,
+198.51.100.6,ard-dc-02.ardoise.example,,,2.6,Low,97,Mitigation,TCP Timestamps Information Disclosure,"TCP Timestamps Information Disclosure.
+  (Exemple fictif généré pour Priora.)","It was detected that the host implements RFC1323/RFC7323.
+
+Packet 1: 1912048204
+Packet 2: 1912049513
+",1.3.6.1.4.1.25623.1.0.990083,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:10:29+01:00,4eae2dca-d150-4bac-b8f6-7691569ff9a5,Successful exploitation may compromise the host.,Disable TCP timestamps (net.ipv4.tcp_timestamps = 0).,,,"Details:
+TCP Timestamps Information Disclosure
+(OID: 1.3.6.1.4.1.25623.1.0.990083)
+",,,,,,
+198.51.100.6,ard-dc-02.ardoise.example,,,0.0,Log,98,,Traceroute,"Traceroute.
+  (Exemple fictif généré pour Priora.)",,1.3.6.1.4.1.25623.1.0.990045,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:11:28+01:00,da870844-e7e4-4596-abf1-c698de986196,,,,,"Details:
+Traceroute
+(OID: 1.3.6.1.4.1.25623.1.0.990045)
+",,,,,,
+198.51.100.6,ard-dc-02.ardoise.example,,,0.0,Log,75,,OS Detection Consolidation and Reporting,"OS Detection Consolidation and Reporting.
+  (Exemple fictif généré pour Priora.)",,1.3.6.1.4.1.25623.1.0.990043,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:12:06+01:00,54cbbbe7-796b-4677-a495-7ee56446cd39,,,,,"Details:
+OS Detection Consolidation and Reporting
+(OID: 1.3.6.1.4.1.25623.1.0.990043)
+",,,,,,
+198.51.100.10,ard-erp-01.ardoise.example,8080,tcp,9.8,High,75,VendorFix,Apache Commons Text RCE Vulnerability (Text4Shell),"Apache Commons Text RCE Vulnerability (Text4Shell).
+  (Exemple fictif généré pour Priora.)","Installed version: 1.9
+Fixed version:     1.10.0
+Installation
+path / port:       8080/tcp
+",1.3.6.1.4.1.25623.1.0.990086,CVE-2022-42889,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:12:46+01:00,eb16874e-dd45-493d-9220-611e101579b8,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+Apache Commons Text RCE Vulnerability (Text4Shell)
+(OID: 1.3.6.1.4.1.25623.1.0.990086)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+198.51.100.10,ard-erp-01.ardoise.example,8009,tcp,9.8,High,98,VendorFix,Apache Tomcat AJP RCE Vulnerability (Ghostcat),"Apache Tomcat AJP RCE Vulnerability (Ghostcat).
+  (Exemple fictif généré pour Priora.)","Installed version: 9.0.30
+Fixed version:     9.0.31
+Installation
+path / port:       8009/tcp
+",1.3.6.1.4.1.25623.1.0.990031,CVE-2020-1938,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:13:47+01:00,636bc05f-6ffe-4e5d-ab30-bc6175334ef2,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+Apache Tomcat AJP RCE Vulnerability (Ghostcat)
+(OID: 1.3.6.1.4.1.25623.1.0.990031)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+198.51.100.10,ard-erp-01.ardoise.example,8080,tcp,7.5,High,70,VendorFix,Apache Tomcat Multiple Vulnerabilities (2023-2024),"Apache Tomcat Multiple Vulnerabilities (2023-2024).
+  (Exemple fictif généré pour Priora.)","Installed version: 9.0.71
+Fixed version:     9.0.96
+Installation
+path / port:       8080/tcp
+",1.3.6.1.4.1.25623.1.0.990088,"CVE-2023-46589,CVE-2023-28708,CVE-2024-24549,CVE-2024-52316",0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:14:59+01:00,0b8cbc35-b4c6-4798-b6c9-280c5de36b80,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+Apache Tomcat Multiple Vulnerabilities (2023-2024)
+(OID: 1.3.6.1.4.1.25623.1.0.990088)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+198.51.100.10,ard-erp-01.ardoise.example,80,tcp,9.0,High,98,Mitigation,HTTP Brute Force Logins With Default Credentials Reporting,"HTTP Brute Force Logins With Default Credentials Reporting.
+  (Exemple fictif généré pour Priora.)","It was possible to login with the following credentials (<User>:<Password>)
+
+admin:admin
+",1.3.6.1.4.1.25623.1.0.990022,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:15:08+01:00,ab06ea73-ab26-4b2a-a4d3-c9a46f9521b6,Successful exploitation may compromise the host.,Change the password as soon as possible.,,,"Details:
+HTTP Brute Force Logins With Default Credentials Reporting
+(OID: 1.3.6.1.4.1.25623.1.0.990022)
+",,,,,,
+198.51.100.10,ard-erp-01.ardoise.example,22,tcp,4.3,Medium,98,Mitigation,Weak Encryption Algorithm(s) Supported (SSH),"Weak Encryption Algorithm(s) Supported (SSH).
+  (Exemple fictif généré pour Priora.)","The remote SSH server supports the following weak client-to-server encryption algorithm(s):
+
+aes128-cbc
+aes256-cbc
+",1.3.6.1.4.1.25623.1.0.990080,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:16:10+01:00,dd294540-c3a7-404d-9774-b21cac293128,Successful exploitation may compromise the host.,Disable the reported weak encryption algorithm(s).,,,"Details:
+Weak Encryption Algorithm(s) Supported (SSH)
+(OID: 1.3.6.1.4.1.25623.1.0.990080)
+",,,,,,
+198.51.100.10,ard-erp-01.ardoise.example,22,tcp,5.9,Medium,70,VendorFix,OpenSSH Information Disclosure Vulnerability (CVE-2020-14145),"OpenSSH Information Disclosure Vulnerability (CVE-2020-14145).
+  (Exemple fictif généré pour Priora.)","Installed version: 8.2p1
+Fixed version:     None
+Installation
+path / port:       22/tcp
+",1.3.6.1.4.1.25623.1.0.990056,CVE-2020-14145,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:17:12+01:00,c8de262f-0ab2-4c81-9af7-617cc1af9d65,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+OpenSSH Information Disclosure Vulnerability (CVE-2020-14145)
+(OID: 1.3.6.1.4.1.25623.1.0.990056)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+198.51.100.10,ard-erp-01.ardoise.example,22,tcp,7.0,High,97,VendorFix,OpenSSH 6.2 - 8.7 Privilege Escalation Vulnerability,"OpenSSH 6.2 - 8.7 Privilege Escalation Vulnerability.
+  (Exemple fictif généré pour Priora.)","Installed version: 8.2p1
+Fixed version:     8.8
+Installation
+path / port:       22/tcp
+",1.3.6.1.4.1.25623.1.0.990057,CVE-2021-41617,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:17:17+01:00,a89928dc-0806-4e2f-b65a-c1a331ae42b1,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+OpenSSH 6.2 - 8.7 Privilege Escalation Vulnerability
+(OID: 1.3.6.1.4.1.25623.1.0.990057)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+198.51.100.10,ard-erp-01.ardoise.example,80,tcp,4.8,Medium,97,Workaround,Cleartext Transmission of Sensitive Information via HTTP,"Cleartext Transmission of Sensitive Information via HTTP.
+  (Exemple fictif généré pour Priora.)","The following input fields were identified (URL:input name):
+
+http://host/login:password
+",1.3.6.1.4.1.25623.1.0.990034,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:17:43+01:00,65e48b67-6379-4693-a6aa-cb082390bf87,Successful exploitation may compromise the host.,Enforce the transmission of sensitive data via an encrypted SSL/TLS connection.,,,"Details:
+Cleartext Transmission of Sensitive Information via HTTP
+(OID: 1.3.6.1.4.1.25623.1.0.990034)
+",,,,,,
+198.51.100.10,ard-erp-01.ardoise.example,443,tcp,4.3,Medium,70,Mitigation,SSL/TLS: Deprecated TLSv1.0 and TLSv1.1 Protocol Detection,"SSL/TLS: Deprecated TLSv1.0 and TLSv1.1 Protocol Detection.
+  (Exemple fictif généré pour Priora.)","The host is vulnerable according to: CVE-2011-3389, CVE-2015-0204.
+",1.3.6.1.4.1.25623.1.0.990087,"CVE-2011-3389,CVE-2015-0204",0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:19:10+01:00,138f3e76-81ef-46f5-855e-6e6d11f59441,Successful exploitation may compromise the host.,Disable TLSv1.0 and TLSv1.1 and enable TLSv1.2+.,,,"Details:
+SSL/TLS: Deprecated TLSv1.0 and TLSv1.1 Protocol Detection
+(OID: 1.3.6.1.4.1.25623.1.0.990087)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+198.51.100.10,ard-erp-01.ardoise.example,,,2.6,Low,98,Mitigation,TCP Timestamps Information Disclosure,"TCP Timestamps Information Disclosure.
+  (Exemple fictif généré pour Priora.)","It was detected that the host implements RFC1323/RFC7323.
+
+Packet 1: 1912048204
+Packet 2: 1912049513
+",1.3.6.1.4.1.25623.1.0.990083,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:20:29+01:00,a883dcd1-d1de-4ce8-9033-07dc1c5defbe,Successful exploitation may compromise the host.,Disable TCP timestamps (net.ipv4.tcp_timestamps = 0).,,,"Details:
+TCP Timestamps Information Disclosure
+(OID: 1.3.6.1.4.1.25623.1.0.990083)
+",,,,,,
+198.51.100.10,ard-erp-01.ardoise.example,,,0.0,Log,75,,Traceroute,"Traceroute.
+  (Exemple fictif généré pour Priora.)",,1.3.6.1.4.1.25623.1.0.990045,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:21:06+01:00,d5b27afe-e9ee-4b1d-a504-01ceb9fb7b03,,,,,"Details:
+Traceroute
+(OID: 1.3.6.1.4.1.25623.1.0.990045)
+",,,,,,
+198.51.100.10,ard-erp-01.ardoise.example,,,0.0,Log,70,,CPE Inventory,"CPE Inventory.
+  (Exemple fictif généré pour Priora.)",,1.3.6.1.4.1.25623.1.0.990042,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:21:16+01:00,947abbea-487d-421e-9baa-76316d47ff21,,,,,"Details:
+CPE Inventory
+(OID: 1.3.6.1.4.1.25623.1.0.990042)
+",,,,,,
+198.51.100.11,ard-db-01.ardoise.example,,,7.8,High,70,VendorFix,Linux Kernel Privilege Escalation Vulnerability (Dirty Pipe),"Linux Kernel Privilege Escalation Vulnerability (Dirty Pipe).
+  (Exemple fictif généré pour Priora.)","The host is vulnerable according to: CVE-2022-0847.
+",1.3.6.1.4.1.25623.1.0.990025,CVE-2022-0847,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:22:15+01:00,7ea6f851-4c73-4a75-a51e-cd14e4b7c883,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+Linux Kernel Privilege Escalation Vulnerability (Dirty Pipe)
+(OID: 1.3.6.1.4.1.25623.1.0.990025)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+198.51.100.11,ard-db-01.ardoise.example,,,7.8,High,98,VendorFix,glibc ld.so Buffer Overflow Vulnerability (Looney Tunables),"glibc ld.so Buffer Overflow Vulnerability (Looney Tunables).
+  (Exemple fictif généré pour Priora.)","The host is vulnerable according to: CVE-2023-4911.
+",1.3.6.1.4.1.25623.1.0.990046,CVE-2023-4911,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:22:36+01:00,b6cd3a79-dbde-4c6f-8181-9399e53e50ee,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+glibc ld.so Buffer Overflow Vulnerability (Looney Tunables)
+(OID: 1.3.6.1.4.1.25623.1.0.990046)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+198.51.100.11,ard-db-01.ardoise.example,,,7.8,High,97,VendorFix,Linux Kernel nf_tables Use-After-Free Vulnerability,"Linux Kernel nf_tables Use-After-Free Vulnerability.
+  (Exemple fictif généré pour Priora.)","The host is vulnerable according to: CVE-2024-1086.
+",1.3.6.1.4.1.25623.1.0.990050,CVE-2024-1086,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:23:06+01:00,f566ae87-3606-4ccb-8e26-fedf7637497e,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+Linux Kernel nf_tables Use-After-Free Vulnerability
+(OID: 1.3.6.1.4.1.25623.1.0.990050)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+198.51.100.11,ard-db-01.ardoise.example,,,7.8,High,75,VendorFix,Linux Kernel Filesystem Layer Privilege Escalation (Sequoia),"Linux Kernel Filesystem Layer Privilege Escalation (Sequoia).
+  (Exemple fictif généré pour Priora.)","The host is vulnerable according to: CVE-2021-33909.
+",1.3.6.1.4.1.25623.1.0.990074,CVE-2021-33909,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:23:46+01:00,8ac60cab-1bf2-497e-b7f9-2732d9ae5b37,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+Linux Kernel Filesystem Layer Privilege Escalation (Sequoia)
+(OID: 1.3.6.1.4.1.25623.1.0.990074)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+198.51.100.11,ard-db-01.ardoise.example,,,9.8,High,98,VendorFix,curl SOCKS5 Heap Buffer Overflow Vulnerabilities,"curl SOCKS5 Heap Buffer Overflow Vulnerabilities.
+  (Exemple fictif généré pour Priora.)","The host is vulnerable according to: CVE-2023-38545, CVE-2023-38546.
+",1.3.6.1.4.1.25623.1.0.990021,"CVE-2023-38545,CVE-2023-38546",0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:24:16+01:00,315807bc-4b99-4324-871a-aeffe1d1ab02,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+curl SOCKS5 Heap Buffer Overflow Vulnerabilities
+(OID: 1.3.6.1.4.1.25623.1.0.990021)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+198.51.100.11,ard-db-01.ardoise.example,,,9.8,High,97,VendorFix,zlib inflateGetHeader Heap Buffer Overflow Vulnerability,"zlib inflateGetHeader Heap Buffer Overflow Vulnerability.
+  (Exemple fictif généré pour Priora.)","The host is vulnerable according to: CVE-2022-37434.
+",1.3.6.1.4.1.25623.1.0.990092,CVE-2022-37434,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:24:33+01:00,6cfab130-fb43-49f2-82ca-e88b041b91e3,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+zlib inflateGetHeader Heap Buffer Overflow Vulnerability
+(OID: 1.3.6.1.4.1.25623.1.0.990092)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+198.51.100.11,ard-db-01.ardoise.example,,,9.8,High,97,VendorFix,libexpat Multiple Vulnerabilities (2022),"libexpat Multiple Vulnerabilities (2022).
+  (Exemple fictif généré pour Priora.)","The host is vulnerable according to: CVE-2022-25236.
+",1.3.6.1.4.1.25623.1.0.990026,CVE-2022-25236,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:24:43+01:00,898227cb-f3f8-4a5c-8c74-b43cec61d4fa,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+libexpat Multiple Vulnerabilities (2022)
+(OID: 1.3.6.1.4.1.25623.1.0.990026)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+198.51.100.11,ard-db-01.ardoise.example,,,5.3,Medium,75,VendorFix,OpenSSL Multiple DoS Vulnerabilities (2024),"OpenSSL Multiple DoS Vulnerabilities (2024).
+  (Exemple fictif généré pour Priora.)","Installed version: 3.0.11
+Fixed version:     3.0.16
+Installation
+path / port:       general/tcp
+",1.3.6.1.4.1.25623.1.0.990059,"CVE-2024-0727,CVE-2024-4741,CVE-2024-13176,CVE-2023-5678",0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:25:30+01:00,362d2fc9-e3f8-4552-8caf-997197e3525d,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+OpenSSL Multiple DoS Vulnerabilities (2024)
+(OID: 1.3.6.1.4.1.25623.1.0.990059)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+198.51.100.11,ard-db-01.ardoise.example,22,tcp,5.9,Medium,75,VendorFix,SSH Prefix Truncation Vulnerability (Terrapin Attack),"SSH Prefix Truncation Vulnerability (Terrapin Attack).
+  (Exemple fictif généré pour Priora.)","The host is vulnerable according to: CVE-2023-48795.
+",1.3.6.1.4.1.25623.1.0.990079,CVE-2023-48795,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:26:58+01:00,9637c4a8-3552-4081-b102-27697f13ad22,Successful exploitation may compromise the host.,Update the SSH server or disable chacha20-poly1305 and *-etm MACs.,,,"Details:
+SSH Prefix Truncation Vulnerability (Terrapin Attack)
+(OID: 1.3.6.1.4.1.25623.1.0.990079)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+198.51.100.11,ard-db-01.ardoise.example,22,tcp,6.8,Medium,75,VendorFix,OpenSSH < 9.9p2 Multiple Vulnerabilities,"OpenSSH < 9.9p2 Multiple Vulnerabilities.
+  (Exemple fictif généré pour Priora.)","Installed version: 9.6p1
+Fixed version:     9.9p2
+Installation
+path / port:       22/tcp
+",1.3.6.1.4.1.25623.1.0.990053,"CVE-2025-26465,CVE-2025-26466",0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:27:04+01:00,ae007c2c-7ba3-4b00-a7bd-ee878c884409,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+OpenSSH < 9.9p2 Multiple Vulnerabilities
+(OID: 1.3.6.1.4.1.25623.1.0.990053)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+198.51.100.11,ard-db-01.ardoise.example,,,2.6,Low,75,Mitigation,TCP Timestamps Information Disclosure,"TCP Timestamps Information Disclosure.
+  (Exemple fictif généré pour Priora.)","It was detected that the host implements RFC1323/RFC7323.
+
+Packet 1: 1912048204
+Packet 2: 1912049513
+",1.3.6.1.4.1.25623.1.0.990083,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:27:35+01:00,00459144-94eb-4a73-a252-21ab1eac0f50,Successful exploitation may compromise the host.,Disable TCP timestamps (net.ipv4.tcp_timestamps = 0).,,,"Details:
+TCP Timestamps Information Disclosure
+(OID: 1.3.6.1.4.1.25623.1.0.990083)
+",,,,,,
+198.51.100.11,ard-db-01.ardoise.example,22,tcp,8.1,High,80,VendorFix,OpenSSH 8.5p1 - 9.7p1 Signal Handler Race Condition RCE (regreSSHion),"OpenSSH 8.5p1 - 9.7p1 Signal Handler Race Condition RCE (regreSSHion).
+  (Exemple fictif généré pour Priora.)","Installed version: 8.9p1
+Fixed version:     9.8p1
+Installation
+path / port:       22/tcp
+",1.3.6.1.4.1.25623.1.0.990070,CVE-2024-6387,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:28:18+01:00,cd181893-6813-477a-b3ed-736da21478d2,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+OpenSSH 8.5p1 - 9.7p1 Signal Handler Race Condition RCE (regreSSHion)
+(OID: 1.3.6.1.4.1.25623.1.0.990070)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+198.51.100.11,ard-db-01.ardoise.example,443,tcp,0.0,Log,70,,Services,"Services.
+  (Exemple fictif généré pour Priora.)",,1.3.6.1.4.1.25623.1.0.990044,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:28:24+01:00,0d48ae9e-66c4-48e0-aa7f-550a0aebf527,,,,,"Details:
+Services
+(OID: 1.3.6.1.4.1.25623.1.0.990044)
+",,,,,,
+198.51.100.11,ard-db-01.ardoise.example,,,0.0,Log,80,,CPE Inventory,"CPE Inventory.
+  (Exemple fictif généré pour Priora.)",,1.3.6.1.4.1.25623.1.0.990042,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:29:09+01:00,ee6b437e-a978-4f03-9841-0be961bb19ad,,,,,"Details:
+CPE Inventory
+(OID: 1.3.6.1.4.1.25623.1.0.990042)
+",,,,,,
+198.51.100.20,ard-files-01.ardoise.example,445,tcp,9.9,High,75,VendorFix,Samba vfs_fruit Out-of-Bounds Heap RCE Vulnerability,"Samba vfs_fruit Out-of-Bounds Heap RCE Vulnerability.
+  (Exemple fictif généré pour Priora.)","Installed version: 4.13.5
+Fixed version:     4.13.17
+Installation
+path / port:       445/tcp
+",1.3.6.1.4.1.25623.1.0.990073,CVE-2021-44142,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:30:28+01:00,560bc7d1-8887-4382-9326-288a36601a33,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+Samba vfs_fruit Out-of-Bounds Heap RCE Vulnerability
+(OID: 1.3.6.1.4.1.25623.1.0.990073)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+198.51.100.20,ard-files-01.ardoise.example,445,tcp,6.5,Medium,97,VendorFix,Samba Information Disclosure Vulnerability (CVE-2023-4091),"Samba Information Disclosure Vulnerability (CVE-2023-4091).
+  (Exemple fictif généré pour Priora.)","Installed version: 4.17.10
+Fixed version:     4.17.12
+Installation
+path / port:       445/tcp
+",1.3.6.1.4.1.25623.1.0.990072,CVE-2023-4091,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:31:24+01:00,43e1b3a3-9666-4617-aeca-89efcb4ebc63,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+Samba Information Disclosure Vulnerability (CVE-2023-4091)
+(OID: 1.3.6.1.4.1.25623.1.0.990072)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+198.51.100.20,ard-files-01.ardoise.example,445,tcp,5.0,Medium,97,Mitigation,Microsoft Windows SMBv1 Protocol Enabled,"Microsoft Windows SMBv1 Protocol Enabled.
+  (Exemple fictif généré pour Priora.)",,1.3.6.1.4.1.25623.1.0.990075,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:32:25+01:00,650d5375-970c-4ed7-aca3-0ee3dde9bedc,Successful exploitation may compromise the host.,Disable the SMBv1 protocol.,,,"Details:
+Microsoft Windows SMBv1 Protocol Enabled
+(OID: 1.3.6.1.4.1.25623.1.0.990075)
+",,,,,,
+198.51.100.20,ard-files-01.ardoise.example,22,tcp,2.6,Low,70,Mitigation,Weak MAC Algorithm(s) Supported (SSH),"Weak MAC Algorithm(s) Supported (SSH).
+  (Exemple fictif généré pour Priora.)","hmac-md5
+hmac-sha1-96
+",1.3.6.1.4.1.25623.1.0.990081,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:32:47+01:00,9a467c1c-86ea-4ab0-abb2-2c93178cfc90,Successful exploitation may compromise the host.,Disable the reported weak MAC algorithm(s).,,,"Details:
+Weak MAC Algorithm(s) Supported (SSH)
+(OID: 1.3.6.1.4.1.25623.1.0.990081)
+",,,,,,
+198.51.100.20,ard-files-01.ardoise.example,,,2.6,Low,97,Mitigation,TCP Timestamps Information Disclosure,"TCP Timestamps Information Disclosure.
+  (Exemple fictif généré pour Priora.)","It was detected that the host implements RFC1323/RFC7323.
+
+Packet 1: 1912048204
+Packet 2: 1912049513
+",1.3.6.1.4.1.25623.1.0.990083,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:33:41+01:00,9dc392b7-53ca-40ec-b6ee-f8223bf1a393,Successful exploitation may compromise the host.,Disable TCP timestamps (net.ipv4.tcp_timestamps = 0).,,,"Details:
+TCP Timestamps Information Disclosure
+(OID: 1.3.6.1.4.1.25623.1.0.990083)
+",,,,,,
+198.51.100.20,ard-files-01.ardoise.example,443,tcp,0.0,Log,70,,Services,"Services.
+  (Exemple fictif généré pour Priora.)",,1.3.6.1.4.1.25623.1.0.990044,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:33:54+01:00,eed78f46-4f3f-4ef9-95b4-d9121e5acde3,,,,,"Details:
+Services
+(OID: 1.3.6.1.4.1.25623.1.0.990044)
+",,,,,,
+198.51.100.20,ard-files-01.ardoise.example,,,0.0,Log,98,,OS Detection Consolidation and Reporting,"OS Detection Consolidation and Reporting.
+  (Exemple fictif généré pour Priora.)",,1.3.6.1.4.1.25623.1.0.990043,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:34:10+01:00,b508b558-7bc3-4f29-93de-1a49002702be,,,,,"Details:
+OS Detection Consolidation and Reporting
+(OID: 1.3.6.1.4.1.25623.1.0.990043)
+",,,,,,
+198.51.100.21,ard-print-01.ardoise.example,445,tcp,8.8,High,97,VendorFix,Microsoft Windows Print Spooler RCE Vulnerability (PrintNightmare),"Microsoft Windows Print Spooler RCE Vulnerability (PrintNightmare).
+  (Exemple fictif généré pour Priora.)","The host is vulnerable according to: CVE-2021-34527, CVE-2021-1675.
+",1.3.6.1.4.1.25623.1.0.990065,"CVE-2021-34527,CVE-2021-1675",0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:35:19+01:00,5fb4d98a-47d4-4616-accc-c4752ae05fce,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+Microsoft Windows Print Spooler RCE Vulnerability (PrintNightmare)
+(OID: 1.3.6.1.4.1.25623.1.0.990065)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+198.51.100.21,ard-print-01.ardoise.example,445,tcp,9.8,High,80,VendorFix,Microsoft Windows Multiple Vulnerabilities (KB5062557),"Microsoft Windows Multiple Vulnerabilities (KB5062557).
+  (Exemple fictif généré pour Priora.)","Vulnerable range:  10.0.17763.0 - 10.0.17763.7557
+File checked:      C:\Windows\system32\Ntoskrnl.exe
+File version:      10.0.17763.7434
+",1.3.6.1.4.1.25623.1.0.990090,"CVE-2025-49659,CVE-2025-48823,CVE-2025-49684,CVE-2025-49668,CVE-2025-49744,CVE-2025-49683,CVE-2025-49663,CVE-2025-49725,CVE-2025-49675,CVE-2025-49732,CVE-2025-49722,CVE-2025-49669,CVE-2025-48822,CVE-2025-49740,CVE-2025-49729,CVE-2025-49679,CVE-2025-49667,CVE-2025-49666,CVE-2025-48819,CVE-2025-49742,CVE-2025-49733,CVE-2025-49727,CVE-2025-49680,CVE-2025-49678,CVE-2025-48816,CVE-2025-49673,CVE-2025-49665,CVE-2025-49660,CVE-2025-48821,CVE-2025-48818,CVE-2025-48811,CVE-2025-48806,CVE-2025-48001,CVE-2025-47982,CVE-2025-49753,CVE-2025-49686,CVE-2025-47999,CVE-2025-49730,CVE-2025-49724,CVE-2025-49685,CVE-2025-49681,CVE-2025-49664,CVE-2025-48820,CVE-2025-48817,CVE-2025-48815,CVE-2025-48814,CVE-2025-48808,CVE-2025-48805,CVE-2025-48804,CVE-2025-48803,CVE-2025-48800,CVE-2025-48799,CVE-2025-48003,CVE-2025-48000,CVE-2025-47998,CVE-2025-47996,CVE-2025-47981,CVE-2025-47980,CVE-2025-47975,CVE-2025-47973,CVE-2025-49760,CVE-2025-49726,CVE-2025-49723,CVE-2025-49721,CVE-2025-49716,CVE-2025-36350,CVE-2025-36357,CVE-2025-47991,CVE-2025-49691,CVE-2025-49690,CVE-2025-49689,CVE-2025-49688,CVE-2025-49687,CVE-2025-49676,CVE-2025-49674,CVE-2025-49672,CVE-2025-49671,CVE-2025-49670,CVE-2025-49661,CVE-2025-49658,CVE-2025-49657,CVE-2025-48824,CVE-2025-47987,CVE-2025-47986,CVE-2025-47985,CVE-2025-47984,CVE-2025-47976,CVE-2025-47972,CVE-2025-47971,CVE-2025-47159,CVE-2025-48807,CVE-2025-53789,CVE-2025-49757",0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:35:43+01:00,782e31dd-144a-4ab2-9722-82d2081de8b0,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+Microsoft Windows Multiple Vulnerabilities (KB5062557)
+(OID: 1.3.6.1.4.1.25623.1.0.990090)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+198.51.100.21,ard-print-01.ardoise.example,,,9.8,High,80,VendorFix,Microsoft Windows TCP/IP IPv6 RCE Vulnerability,"Microsoft Windows TCP/IP IPv6 RCE Vulnerability.
+  (Exemple fictif généré pour Priora.)","The host is vulnerable according to: CVE-2024-38063.
+",1.3.6.1.4.1.25623.1.0.990084,CVE-2024-38063,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:36:47+01:00,881a8046-0d20-4fce-b454-36284dfcaf63,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+Microsoft Windows TCP/IP IPv6 RCE Vulnerability
+(OID: 1.3.6.1.4.1.25623.1.0.990084)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+198.51.100.21,ard-print-01.ardoise.example,161,udp,7.5,High,75,Workaround,Report default community names of the SNMP Agent,"Report default community names of the SNMP Agent.
+  (Exemple fictif généré pour Priora.)","SNMP Agent responded as expected when using the following community name:
+
+public
+",1.3.6.1.4.1.25623.1.0.990077,CVE-1999-0517,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:37:42+01:00,0a05332d-7773-4d25-b23f-3fce5294e991,Successful exploitation may compromise the host.,Disable the SNMP service or change the default community names.,,,"Details:
+Report default community names of the SNMP Agent
+(OID: 1.3.6.1.4.1.25623.1.0.990077)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+198.51.100.21,ard-print-01.ardoise.example,80,tcp,9.0,High,70,Mitigation,HTTP Brute Force Logins With Default Credentials Reporting,"HTTP Brute Force Logins With Default Credentials Reporting.
+  (Exemple fictif généré pour Priora.)","It was possible to login with the following credentials (<User>:<Password>)
+
+admin:admin
+",1.3.6.1.4.1.25623.1.0.990022,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:38:46+01:00,5a30f725-7a64-4cd2-8951-38858a05509d,Successful exploitation may compromise the host.,Change the password as soon as possible.,,,"Details:
+HTTP Brute Force Logins With Default Credentials Reporting
+(OID: 1.3.6.1.4.1.25623.1.0.990022)
+",,,,,,
+198.51.100.21,ard-print-01.ardoise.example,80,tcp,4.8,Medium,70,Workaround,Cleartext Transmission of Sensitive Information via HTTP,"Cleartext Transmission of Sensitive Information via HTTP.
+  (Exemple fictif généré pour Priora.)","The following input fields were identified (URL:input name):
+
+http://host/login:password
+",1.3.6.1.4.1.25623.1.0.990034,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:39:18+01:00,7297976b-4ca7-4636-befd-a5665926c246,Successful exploitation may compromise the host.,Enforce the transmission of sensitive data via an encrypted SSL/TLS connection.,,,"Details:
+Cleartext Transmission of Sensitive Information via HTTP
+(OID: 1.3.6.1.4.1.25623.1.0.990034)
+",,,,,,
+198.51.100.21,ard-print-01.ardoise.example,,,2.6,Low,98,Mitigation,TCP Timestamps Information Disclosure,"TCP Timestamps Information Disclosure.
+  (Exemple fictif généré pour Priora.)","It was detected that the host implements RFC1323/RFC7323.
+
+Packet 1: 1912048204
+Packet 2: 1912049513
+",1.3.6.1.4.1.25623.1.0.990083,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:39:32+01:00,6bc4fd02-5177-475a-989a-d25dd16d0a3c,Successful exploitation may compromise the host.,Disable TCP timestamps (net.ipv4.tcp_timestamps = 0).,,,"Details:
+TCP Timestamps Information Disclosure
+(OID: 1.3.6.1.4.1.25623.1.0.990083)
+",,,,,,
+198.51.100.21,ard-print-01.ardoise.example,443,tcp,0.0,Log,97,,Services,"Services.
+  (Exemple fictif généré pour Priora.)",,1.3.6.1.4.1.25623.1.0.990044,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:40:27+01:00,365e2bb2-aea3-40be-8a81-d98687ba6f7c,,,,,"Details:
+Services
+(OID: 1.3.6.1.4.1.25623.1.0.990044)
+",,,,,,
+198.51.100.21,ard-print-01.ardoise.example,,,0.0,Log,98,,OS Detection Consolidation and Reporting,"OS Detection Consolidation and Reporting.
+  (Exemple fictif généré pour Priora.)",,1.3.6.1.4.1.25623.1.0.990043,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:40:35+01:00,9fc26cb5-6284-4b2d-852e-47926e2d5ca1,,,,,"Details:
+OS Detection Consolidation and Reporting
+(OID: 1.3.6.1.4.1.25623.1.0.990043)
+",,,,,,
+198.51.100.30,ard-wiki-01.ardoise.example,8090,tcp,10.0,High,97,VendorFix,Atlassian Confluence Multiple Critical Vulnerabilities (2023),"Atlassian Confluence Multiple Critical Vulnerabilities (2023).
+  (Exemple fictif généré pour Priora.)","Installed version: 8.4.1
+Fixed version:     8.5.4
+Installation
+path / port:       8090/tcp
+",1.3.6.1.4.1.25623.1.0.990019,"CVE-2023-22515,CVE-2023-22527",0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:41:07+01:00,6c6c1737-5548-4ca5-b265-e74891df6ee2,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+Atlassian Confluence Multiple Critical Vulnerabilities (2023)
+(OID: 1.3.6.1.4.1.25623.1.0.990019)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+198.51.100.30,ard-wiki-01.ardoise.example,443,tcp,6.1,Medium,70,VendorFix,jQuery < 3.5.0 Multiple XSS Vulnerabilities,"jQuery < 3.5.0 Multiple XSS Vulnerabilities.
+  (Exemple fictif généré pour Priora.)","Installed version: 3.4.1
+Fixed version:     3.5.0
+Installation
+path / port:       443/tcp
+",1.3.6.1.4.1.25623.1.0.990038,"CVE-2020-11022,CVE-2020-11023",0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:41:53+01:00,abc215dc-d531-4a7b-83c5-88860a6d71fa,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+jQuery < 3.5.0 Multiple XSS Vulnerabilities
+(OID: 1.3.6.1.4.1.25623.1.0.990038)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+198.51.100.30,ard-wiki-01.ardoise.example,443,tcp,4.3,Medium,75,Mitigation,SSL/TLS: Deprecated TLSv1.0 and TLSv1.1 Protocol Detection,"SSL/TLS: Deprecated TLSv1.0 and TLSv1.1 Protocol Detection.
+  (Exemple fictif généré pour Priora.)","The host is vulnerable according to: CVE-2011-3389, CVE-2015-0204.
+",1.3.6.1.4.1.25623.1.0.990087,"CVE-2011-3389,CVE-2015-0204",0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:42:57+01:00,3969db62-f845-4df4-8b47-5fce1198caf1,Successful exploitation may compromise the host.,Disable TLSv1.0 and TLSv1.1 and enable TLSv1.2+.,,,"Details:
+SSL/TLS: Deprecated TLSv1.0 and TLSv1.1 Protocol Detection
+(OID: 1.3.6.1.4.1.25623.1.0.990087)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+198.51.100.30,ard-wiki-01.ardoise.example,22,tcp,5.3,Medium,70,VendorFix,OpenSSH <= 7.7 User Enumeration Vulnerability,"OpenSSH <= 7.7 User Enumeration Vulnerability.
+  (Exemple fictif généré pour Priora.)","Installed version: 7.4
+Fixed version:     7.8
+Installation
+path / port:       22/tcp
+",1.3.6.1.4.1.25623.1.0.990055,CVE-2018-15473,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:43:24+01:00,4d623fe8-3db5-4a38-8a06-792d3fc9b65b,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+OpenSSH <= 7.7 User Enumeration Vulnerability
+(OID: 1.3.6.1.4.1.25623.1.0.990055)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+198.51.100.30,ard-wiki-01.ardoise.example,,,2.6,Low,75,Mitigation,TCP Timestamps Information Disclosure,"TCP Timestamps Information Disclosure.
+  (Exemple fictif généré pour Priora.)","It was detected that the host implements RFC1323/RFC7323.
+
+Packet 1: 1912048204
+Packet 2: 1912049513
+",1.3.6.1.4.1.25623.1.0.990083,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:44:02+01:00,2fd33404-d59a-4e46-b272-0a0640e78d5c,Successful exploitation may compromise the host.,Disable TCP timestamps (net.ipv4.tcp_timestamps = 0).,,,"Details:
+TCP Timestamps Information Disclosure
+(OID: 1.3.6.1.4.1.25623.1.0.990083)
+",,,,,,
+198.51.100.30,ard-wiki-01.ardoise.example,,,0.0,Log,70,,OS Detection Consolidation and Reporting,"OS Detection Consolidation and Reporting.
+  (Exemple fictif généré pour Priora.)",,1.3.6.1.4.1.25623.1.0.990043,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:45:06+01:00,7ad203c8-40ea-4fa2-bdbd-a2abc09f0f59,,,,,"Details:
+OS Detection Consolidation and Reporting
+(OID: 1.3.6.1.4.1.25623.1.0.990043)
+",,,,,,
+198.51.100.30,ard-wiki-01.ardoise.example,,,0.0,Log,98,,Traceroute,"Traceroute.
+  (Exemple fictif généré pour Priora.)",,1.3.6.1.4.1.25623.1.0.990045,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:46:21+01:00,255c5d92-91cb-452a-8bdb-77048e4f4b52,,,,,"Details:
+Traceroute
+(OID: 1.3.6.1.4.1.25623.1.0.990045)
+",,,,,,
+198.51.100.31,ard-ci-01.ardoise.example,8080,tcp,9.8,High,70,VendorFix,"Jenkins < 2.442, LTS < 2.426.3 Arbitrary File Read Vulnerability","Jenkins < 2.442, LTS < 2.426.3 Arbitrary File Read Vulnerability.
+  (Exemple fictif généré pour Priora.)","Installed version: 2.426.2
+Fixed version:     2.426.3
+Installation
+path / port:       8080/tcp
+",1.3.6.1.4.1.25623.1.0.990037,CVE-2024-23897,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:47:50+01:00,73670fb4-d5d5-4e7e-b7ce-be7b83f89e98,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+Jenkins < 2.442, LTS < 2.426.3 Arbitrary File Read Vulnerability
+(OID: 1.3.6.1.4.1.25623.1.0.990037)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+198.51.100.31,ard-ci-01.ardoise.example,80,tcp,4.8,Medium,80,Workaround,Cleartext Transmission of Sensitive Information via HTTP,"Cleartext Transmission of Sensitive Information via HTTP.
+  (Exemple fictif généré pour Priora.)","The following input fields were identified (URL:input name):
+
+http://host/login:password
+",1.3.6.1.4.1.25623.1.0.990034,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:48:25+01:00,2c2c2455-79a3-4823-bb7b-570dc0033791,Successful exploitation may compromise the host.,Enforce the transmission of sensitive data via an encrypted SSL/TLS connection.,,,"Details:
+Cleartext Transmission of Sensitive Information via HTTP
+(OID: 1.3.6.1.4.1.25623.1.0.990034)
+",,,,,,
+198.51.100.31,ard-ci-01.ardoise.example,22,tcp,5.9,Medium,98,VendorFix,SSH Prefix Truncation Vulnerability (Terrapin Attack),"SSH Prefix Truncation Vulnerability (Terrapin Attack).
+  (Exemple fictif généré pour Priora.)","The host is vulnerable according to: CVE-2023-48795.
+",1.3.6.1.4.1.25623.1.0.990079,CVE-2023-48795,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:48:50+01:00,15f23236-1f08-4627-aa29-3493cd6b9a6f,Successful exploitation may compromise the host.,Update the SSH server or disable chacha20-poly1305 and *-etm MACs.,,,"Details:
+SSH Prefix Truncation Vulnerability (Terrapin Attack)
+(OID: 1.3.6.1.4.1.25623.1.0.990079)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+198.51.100.31,ard-ci-01.ardoise.example,22,tcp,8.1,High,70,VendorFix,OpenSSH 8.5p1 - 9.7p1 Signal Handler Race Condition RCE (regreSSHion),"OpenSSH 8.5p1 - 9.7p1 Signal Handler Race Condition RCE (regreSSHion).
+  (Exemple fictif généré pour Priora.)","Installed version: 8.9p1
+Fixed version:     9.8p1
+Installation
+path / port:       22/tcp
+",1.3.6.1.4.1.25623.1.0.990070,CVE-2024-6387,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:48:57+01:00,6318fe90-9493-469a-a294-8a7950d7d991,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+OpenSSH 8.5p1 - 9.7p1 Signal Handler Race Condition RCE (regreSSHion)
+(OID: 1.3.6.1.4.1.25623.1.0.990070)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+198.51.100.31,ard-ci-01.ardoise.example,22,tcp,6.8,Medium,70,VendorFix,OpenSSH < 9.9p2 Multiple Vulnerabilities,"OpenSSH < 9.9p2 Multiple Vulnerabilities.
+  (Exemple fictif généré pour Priora.)","Installed version: 9.6p1
+Fixed version:     9.9p2
+Installation
+path / port:       22/tcp
+",1.3.6.1.4.1.25623.1.0.990053,"CVE-2025-26465,CVE-2025-26466",0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:50:05+01:00,72105d92-f2cd-4f01-8146-f57cec60bb69,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+OpenSSH < 9.9p2 Multiple Vulnerabilities
+(OID: 1.3.6.1.4.1.25623.1.0.990053)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+198.51.100.31,ard-ci-01.ardoise.example,,,2.6,Low,80,Mitigation,TCP Timestamps Information Disclosure,"TCP Timestamps Information Disclosure.
+  (Exemple fictif généré pour Priora.)","It was detected that the host implements RFC1323/RFC7323.
+
+Packet 1: 1912048204
+Packet 2: 1912049513
+",1.3.6.1.4.1.25623.1.0.990083,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:51:15+01:00,c0761c3e-9b99-4e86-9cd6-20d8d48dc6c0,Successful exploitation may compromise the host.,Disable TCP timestamps (net.ipv4.tcp_timestamps = 0).,,,"Details:
+TCP Timestamps Information Disclosure
+(OID: 1.3.6.1.4.1.25623.1.0.990083)
+",,,,,,
+198.51.100.31,ard-ci-01.ardoise.example,,,0.0,Log,80,,OS Detection Consolidation and Reporting,"OS Detection Consolidation and Reporting.
+  (Exemple fictif généré pour Priora.)",,1.3.6.1.4.1.25623.1.0.990043,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:51:58+01:00,7c647cef-017f-45f0-9963-523c1ef96d2a,,,,,"Details:
+OS Detection Consolidation and Reporting
+(OID: 1.3.6.1.4.1.25623.1.0.990043)
+",,,,,,
+198.51.100.31,ard-ci-01.ardoise.example,,,0.0,Log,98,,Traceroute,"Traceroute.
+  (Exemple fictif généré pour Priora.)",,1.3.6.1.4.1.25623.1.0.990045,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:53:09+01:00,a0a3d9e2-7b59-46bc-b950-5deb60f9470b,,,,,"Details:
+Traceroute
+(OID: 1.3.6.1.4.1.25623.1.0.990045)
+",,,,,,
+198.51.100.40,ard-mon-01.ardoise.example,61616,tcp,10.0,High,80,VendorFix,Apache ActiveMQ OpenWire RCE Vulnerability,"Apache ActiveMQ OpenWire RCE Vulnerability.
+  (Exemple fictif généré pour Priora.)","Installed version: 5.17.5
+Fixed version:     5.17.6
+Installation
+path / port:       61616/tcp
+",1.3.6.1.4.1.25623.1.0.990001,CVE-2023-46604,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:54:19+01:00,310f83eb-6a90-43e3-af76-8c68a53dd9fa,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+Apache ActiveMQ OpenWire RCE Vulnerability
+(OID: 1.3.6.1.4.1.25623.1.0.990001)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+198.51.100.40,ard-mon-01.ardoise.example,161,udp,7.5,High,70,Workaround,Report default community names of the SNMP Agent,"Report default community names of the SNMP Agent.
+  (Exemple fictif généré pour Priora.)","SNMP Agent responded as expected when using the following community name:
+
+public
+",1.3.6.1.4.1.25623.1.0.990077,CVE-1999-0517,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:54:49+01:00,07cfb4a2-d468-4c49-a4a2-24887bf7f7ca,Successful exploitation may compromise the host.,Disable the SNMP service or change the default community names.,,,"Details:
+Report default community names of the SNMP Agent
+(OID: 1.3.6.1.4.1.25623.1.0.990077)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+198.51.100.40,ard-mon-01.ardoise.example,80,tcp,4.8,Medium,75,Workaround,Cleartext Transmission of Sensitive Information via HTTP,"Cleartext Transmission of Sensitive Information via HTTP.
+  (Exemple fictif généré pour Priora.)","The following input fields were identified (URL:input name):
+
+http://host/login:password
+",1.3.6.1.4.1.25623.1.0.990034,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:56:00+01:00,853a6a4e-b880-4c29-885a-18db72396401,Successful exploitation may compromise the host.,Enforce the transmission of sensitive data via an encrypted SSL/TLS connection.,,,"Details:
+Cleartext Transmission of Sensitive Information via HTTP
+(OID: 1.3.6.1.4.1.25623.1.0.990034)
+",,,,,,
+198.51.100.40,ard-mon-01.ardoise.example,22,tcp,4.3,Medium,70,Mitigation,Weak Encryption Algorithm(s) Supported (SSH),"Weak Encryption Algorithm(s) Supported (SSH).
+  (Exemple fictif généré pour Priora.)","The remote SSH server supports the following weak client-to-server encryption algorithm(s):
+
+aes128-cbc
+aes256-cbc
+",1.3.6.1.4.1.25623.1.0.990080,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:56:16+01:00,d9d0b578-6caf-43cf-8a68-6c694816069f,Successful exploitation may compromise the host.,Disable the reported weak encryption algorithm(s).,,,"Details:
+Weak Encryption Algorithm(s) Supported (SSH)
+(OID: 1.3.6.1.4.1.25623.1.0.990080)
+",,,,,,
+198.51.100.40,ard-mon-01.ardoise.example,22,tcp,5.9,Medium,70,VendorFix,OpenSSH Information Disclosure Vulnerability (CVE-2020-14145),"OpenSSH Information Disclosure Vulnerability (CVE-2020-14145).
+  (Exemple fictif généré pour Priora.)","Installed version: 8.2p1
+Fixed version:     None
+Installation
+path / port:       22/tcp
+",1.3.6.1.4.1.25623.1.0.990056,CVE-2020-14145,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:57:09+01:00,b24de6db-20c1-497c-b547-c3282f021f14,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+OpenSSH Information Disclosure Vulnerability (CVE-2020-14145)
+(OID: 1.3.6.1.4.1.25623.1.0.990056)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+198.51.100.40,ard-mon-01.ardoise.example,443,tcp,4.7,Medium,98,VendorFix,nginx < 1.27.1 ngx_http_mp4_module DoS Vulnerability,"nginx < 1.27.1 ngx_http_mp4_module DoS Vulnerability.
+  (Exemple fictif généré pour Priora.)","Installed version: 1.24.0
+Fixed version:     1.27.1
+Installation
+path / port:       443/tcp
+",1.3.6.1.4.1.25623.1.0.990052,CVE-2024-7347,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:57:41+01:00,07b39c75-c62f-4dc8-b970-92e5cafd39d0,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+nginx < 1.27.1 ngx_http_mp4_module DoS Vulnerability
+(OID: 1.3.6.1.4.1.25623.1.0.990052)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+198.51.100.40,ard-mon-01.ardoise.example,443,tcp,4.0,Medium,70,Mitigation,SSL/TLS: Certificate Signed Using A Weak Signature Algorithm,"SSL/TLS: Certificate Signed Using A Weak Signature Algorithm.
+  (Exemple fictif généré pour Priora.)",,1.3.6.1.4.1.25623.1.0.990014,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:58:04+01:00,835e8b24-6207-4426-81e1-9210e92424d2,Successful exploitation may compromise the host.,Replace the certificate with one signed using SHA-256 or better.,,,"Details:
+SSL/TLS: Certificate Signed Using A Weak Signature Algorithm
+(OID: 1.3.6.1.4.1.25623.1.0.990014)
+",,,,,,
+198.51.100.40,ard-mon-01.ardoise.example,,,2.6,Low,70,Mitigation,TCP Timestamps Information Disclosure,"TCP Timestamps Information Disclosure.
+  (Exemple fictif généré pour Priora.)","It was detected that the host implements RFC1323/RFC7323.
+
+Packet 1: 1912048204
+Packet 2: 1912049513
+",1.3.6.1.4.1.25623.1.0.990083,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T22:59:34+01:00,51ff17c4-6d9c-471d-96b2-eb661b7f4546,Successful exploitation may compromise the host.,Disable TCP timestamps (net.ipv4.tcp_timestamps = 0).,,,"Details:
+TCP Timestamps Information Disclosure
+(OID: 1.3.6.1.4.1.25623.1.0.990083)
+",,,,,,
+198.51.100.40,ard-mon-01.ardoise.example,,,0.0,Log,70,,CPE Inventory,"CPE Inventory.
+  (Exemple fictif généré pour Priora.)",,1.3.6.1.4.1.25623.1.0.990042,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T23:00:38+01:00,fd95e678-8c13-4824-b7e1-8d7baeea3935,,,,,"Details:
+CPE Inventory
+(OID: 1.3.6.1.4.1.25623.1.0.990042)
+",,,,,,
+198.51.100.40,ard-mon-01.ardoise.example,443,tcp,0.0,Log,70,,Services,"Services.
+  (Exemple fictif généré pour Priora.)",,1.3.6.1.4.1.25623.1.0.990044,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T23:01:58+01:00,2687f679-be5b-4c0d-b5fc-e9e47ecd8d05,,,,,"Details:
+Services
+(OID: 1.3.6.1.4.1.25623.1.0.990044)
+",,,,,,
+198.51.100.50,ard-rds-01.ardoise.example,445,tcp,10.0,High,97,VendorFix,Microsoft Windows SMBv3 Compression RCE Vulnerability (SMBGhost),"Microsoft Windows SMBv3 Compression RCE Vulnerability (SMBGhost).
+  (Exemple fictif généré pour Priora.)","The host is vulnerable according to: CVE-2020-0796.
+",1.3.6.1.4.1.25623.1.0.990076,CVE-2020-0796,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T23:02:46+01:00,76a1ec00-4d4a-4768-98b9-b6de3ee1ea24,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+Microsoft Windows SMBv3 Compression RCE Vulnerability (SMBGhost)
+(OID: 1.3.6.1.4.1.25623.1.0.990076)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+198.51.100.50,ard-rds-01.ardoise.example,,,9.8,High,70,VendorFix,Microsoft Windows TCP/IP IPv6 RCE Vulnerability,"Microsoft Windows TCP/IP IPv6 RCE Vulnerability.
+  (Exemple fictif généré pour Priora.)","The host is vulnerable according to: CVE-2024-38063.
+",1.3.6.1.4.1.25623.1.0.990084,CVE-2024-38063,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T23:03:51+01:00,1ef97598-f53d-4bae-bff9-3dec231a6346,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+Microsoft Windows TCP/IP IPv6 RCE Vulnerability
+(OID: 1.3.6.1.4.1.25623.1.0.990084)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+198.51.100.50,ard-rds-01.ardoise.example,445,tcp,9.8,High,70,VendorFix,Microsoft Windows Multiple Vulnerabilities (KB5062557),"Microsoft Windows Multiple Vulnerabilities (KB5062557).
+  (Exemple fictif généré pour Priora.)","Vulnerable range:  10.0.17763.0 - 10.0.17763.7557
+File checked:      C:\Windows\system32\Ntoskrnl.exe
+File version:      10.0.17763.7434
+",1.3.6.1.4.1.25623.1.0.990090,"CVE-2025-49659,CVE-2025-48823,CVE-2025-49684,CVE-2025-49668,CVE-2025-49744,CVE-2025-49683,CVE-2025-49663,CVE-2025-49725,CVE-2025-49675,CVE-2025-49732,CVE-2025-49722,CVE-2025-49669,CVE-2025-48822,CVE-2025-49740,CVE-2025-49729,CVE-2025-49679,CVE-2025-49667,CVE-2025-49666,CVE-2025-48819,CVE-2025-49742,CVE-2025-49733,CVE-2025-49727,CVE-2025-49680,CVE-2025-49678,CVE-2025-48816,CVE-2025-49673,CVE-2025-49665,CVE-2025-49660,CVE-2025-48821,CVE-2025-48818,CVE-2025-48811,CVE-2025-48806,CVE-2025-48001,CVE-2025-47982,CVE-2025-49753,CVE-2025-49686,CVE-2025-47999,CVE-2025-49730,CVE-2025-49724,CVE-2025-49685,CVE-2025-49681,CVE-2025-49664,CVE-2025-48820,CVE-2025-48817,CVE-2025-48815,CVE-2025-48814,CVE-2025-48808,CVE-2025-48805,CVE-2025-48804,CVE-2025-48803,CVE-2025-48800,CVE-2025-48799,CVE-2025-48003,CVE-2025-48000,CVE-2025-47998,CVE-2025-47996,CVE-2025-47981,CVE-2025-47980,CVE-2025-47975,CVE-2025-47973,CVE-2025-49760,CVE-2025-49726,CVE-2025-49723,CVE-2025-49721,CVE-2025-49716,CVE-2025-36350,CVE-2025-36357,CVE-2025-47991,CVE-2025-49691,CVE-2025-49690,CVE-2025-49689,CVE-2025-49688,CVE-2025-49687,CVE-2025-49676,CVE-2025-49674,CVE-2025-49672,CVE-2025-49671,CVE-2025-49670,CVE-2025-49661,CVE-2025-49658,CVE-2025-49657,CVE-2025-48824,CVE-2025-47987,CVE-2025-47986,CVE-2025-47985,CVE-2025-47984,CVE-2025-47976,CVE-2025-47972,CVE-2025-47971,CVE-2025-47159,CVE-2025-48807,CVE-2025-53789,CVE-2025-49757",0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T23:03:57+01:00,d8808437-ec97-42bd-94ab-fb7442d0fadb,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+Microsoft Windows Multiple Vulnerabilities (KB5062557)
+(OID: 1.3.6.1.4.1.25623.1.0.990090)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+198.51.100.50,ard-rds-01.ardoise.example,3389,tcp,4.8,Medium,80,Mitigation,Microsoft Remote Desktop Protocol (RDP) Network Level Authentication (NLA) Missing,"Microsoft Remote Desktop Protocol (RDP) Network Level Authentication (NLA) Missing.
+  (Exemple fictif généré pour Priora.)",,1.3.6.1.4.1.25623.1.0.990069,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T23:04:40+01:00,97c6dce2-996f-4069-8097-a0c8eac00c27,Successful exploitation may compromise the host.,Enable Network Level Authentication (NLA).,,,"Details:
+Microsoft Remote Desktop Protocol (RDP) Network Level Authentication (NLA) Missing
+(OID: 1.3.6.1.4.1.25623.1.0.990069)
+",,,,,,
+198.51.100.50,ard-rds-01.ardoise.example,443,tcp,4.3,Medium,70,Mitigation,SSL/TLS: Deprecated TLSv1.0 and TLSv1.1 Protocol Detection,"SSL/TLS: Deprecated TLSv1.0 and TLSv1.1 Protocol Detection.
+  (Exemple fictif généré pour Priora.)","The host is vulnerable according to: CVE-2011-3389, CVE-2015-0204.
+",1.3.6.1.4.1.25623.1.0.990087,"CVE-2011-3389,CVE-2015-0204",0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T23:05:04+01:00,5ff4d162-eeca-47a3-a9ce-b1e8d7693bd0,Successful exploitation may compromise the host.,Disable TLSv1.0 and TLSv1.1 and enable TLSv1.2+.,,,"Details:
+SSL/TLS: Deprecated TLSv1.0 and TLSv1.1 Protocol Detection
+(OID: 1.3.6.1.4.1.25623.1.0.990087)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+198.51.100.50,ard-rds-01.ardoise.example,443,tcp,7.5,High,70,Mitigation,SSL/TLS: Report Vulnerable Cipher Suites for HTTPS,"SSL/TLS: Report Vulnerable Cipher Suites for HTTPS.
+  (Exemple fictif généré pour Priora.)","'Vulnerable' cipher suites accepted by this service via the TLSv1.2 protocol:
+
+TLS_RSA_WITH_3DES_EDE_CBC_SHA (SWEET32)
+",1.3.6.1.4.1.25623.1.0.990082,CVE-2016-2183,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T23:05:12+01:00,604722dc-4ee7-403b-82c1-8cd52e548627,Successful exploitation may compromise the host.,"Disable 64-bit block ciphers (3DES, IDEA).",,,"Details:
+SSL/TLS: Report Vulnerable Cipher Suites for HTTPS
+(OID: 1.3.6.1.4.1.25623.1.0.990082)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+198.51.100.50,ard-rds-01.ardoise.example,,,2.6,Low,70,Mitigation,TCP Timestamps Information Disclosure,"TCP Timestamps Information Disclosure.
+  (Exemple fictif généré pour Priora.)","It was detected that the host implements RFC1323/RFC7323.
+
+Packet 1: 1912048204
+Packet 2: 1912049513
+",1.3.6.1.4.1.25623.1.0.990083,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T23:05:48+01:00,28fe138b-bdd4-4803-88b9-63f4373b8b1d,Successful exploitation may compromise the host.,Disable TCP timestamps (net.ipv4.tcp_timestamps = 0).,,,"Details:
+TCP Timestamps Information Disclosure
+(OID: 1.3.6.1.4.1.25623.1.0.990083)
+",,,,,,
+198.51.100.50,ard-rds-01.ardoise.example,3389,tcp,4.3,Medium,80,Mitigation,SSL/TLS: Deprecated TLSv1.0 and TLSv1.1 Protocol Detection,"SSL/TLS: Deprecated TLSv1.0 and TLSv1.1 Protocol Detection.
+  (Exemple fictif généré pour Priora.)","The host is vulnerable according to: CVE-2011-3389, CVE-2015-0204.
+",1.3.6.1.4.1.25623.1.0.990087,"CVE-2011-3389,CVE-2015-0204",0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T23:06:13+01:00,c17b1615-0638-40f7-b9a6-08da2b0773c6,Successful exploitation may compromise the host.,Disable TLSv1.0 and TLSv1.1 and enable TLSv1.2+.,,,"Details:
+SSL/TLS: Deprecated TLSv1.0 and TLSv1.1 Protocol Detection
+(OID: 1.3.6.1.4.1.25623.1.0.990087)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+198.51.100.50,ard-rds-01.ardoise.example,,,0.0,Log,75,,CPE Inventory,"CPE Inventory.
+  (Exemple fictif généré pour Priora.)",,1.3.6.1.4.1.25623.1.0.990042,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T23:06:37+01:00,1fcee01a-d252-4b4b-83fa-6ee567f6b5bb,,,,,"Details:
+CPE Inventory
+(OID: 1.3.6.1.4.1.25623.1.0.990042)
+",,,,,,
+198.51.100.50,ard-rds-01.ardoise.example,443,tcp,0.0,Log,98,,Services,"Services.
+  (Exemple fictif généré pour Priora.)",,1.3.6.1.4.1.25623.1.0.990044,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T23:06:42+01:00,ed824342-3f9b-412f-a07a-5ec547b7d713,,,,,"Details:
+Services
+(OID: 1.3.6.1.4.1.25623.1.0.990044)
+",,,,,,
+198.51.100.61,ard-legacy-01.ardoise.example,,,10.0,High,75,Mitigation,OS End Of Life Detection,"OS End Of Life Detection.
+  (Exemple fictif généré pour Priora.)","The ""Microsoft Windows Server 2008 R2"" Operating System on the remote host has reached the end of life.
+
+EOL date: 2020-01-14
+",1.3.6.1.4.1.25623.1.0.990061,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T23:07:43+01:00,7d51c15f-bb95-440c-b523-24cfdce925d1,Successful exploitation may compromise the host.,Upgrade the Operating System on the remote host to a version which is still supported and receiving security updates by the vendor.,,,"Details:
+OS End Of Life Detection
+(OID: 1.3.6.1.4.1.25623.1.0.990061)
+",,,,,,
+198.51.100.61,ard-legacy-01.ardoise.example,445,tcp,8.1,High,80,VendorFix,Microsoft Windows SMB Server Multiple Vulnerabilities (MS17-010),"Microsoft Windows SMB Server Multiple Vulnerabilities (MS17-010).
+  (Exemple fictif généré pour Priora.)","The host is vulnerable according to: CVE-2017-0143, CVE-2017-0144, CVE-2017-0145.
+",1.3.6.1.4.1.25623.1.0.990049,"CVE-2017-0143,CVE-2017-0144,CVE-2017-0145,CVE-2017-0146,CVE-2017-0147,CVE-2017-0148",0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T23:08:46+01:00,d6c1aee1-abd5-49ea-9c81-bcfa74be138f,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+Microsoft Windows SMB Server Multiple Vulnerabilities (MS17-010)
+(OID: 1.3.6.1.4.1.25623.1.0.990049)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+198.51.100.61,ard-legacy-01.ardoise.example,3389,tcp,9.8,High,98,VendorFix,Microsoft Windows Remote Desktop Services RCE (BlueKeep),"Microsoft Windows Remote Desktop Services RCE (BlueKeep).
+  (Exemple fictif généré pour Priora.)","The host is vulnerable according to: CVE-2019-0708.
+",1.3.6.1.4.1.25623.1.0.990011,CVE-2019-0708,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T23:10:13+01:00,bc74cc37-8b66-453e-a0ab-f0e003ad9d0b,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+Microsoft Windows Remote Desktop Services RCE (BlueKeep)
+(OID: 1.3.6.1.4.1.25623.1.0.990011)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+198.51.100.61,ard-legacy-01.ardoise.example,445,tcp,10.0,High,75,VendorFix,Microsoft Windows Server Service RCE Vulnerability (MS08-067),"Microsoft Windows Server Service RCE Vulnerability (MS08-067).
+  (Exemple fictif généré pour Priora.)","The host is vulnerable according to: CVE-2008-4250.
+",1.3.6.1.4.1.25623.1.0.990048,CVE-2008-4250,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T23:11:38+01:00,4f8d24b2-87fa-4629-af70-a1a3573f6825,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+Microsoft Windows Server Service RCE Vulnerability (MS08-067)
+(OID: 1.3.6.1.4.1.25623.1.0.990048)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+198.51.100.61,ard-legacy-01.ardoise.example,80,tcp,10.0,High,97,VendorFix,Microsoft IIS HTTP.sys RCE Vulnerability (MS15-034),"Microsoft IIS HTTP.sys RCE Vulnerability (MS15-034).
+  (Exemple fictif généré pour Priora.)","The host is vulnerable according to: CVE-2015-1635.
+",1.3.6.1.4.1.25623.1.0.990035,CVE-2015-1635,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T23:12:39+01:00,8930c542-4d6e-4165-8a5e-114e53dbe0c2,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+Microsoft IIS HTTP.sys RCE Vulnerability (MS15-034)
+(OID: 1.3.6.1.4.1.25623.1.0.990035)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+198.51.100.61,ard-legacy-01.ardoise.example,445,tcp,5.0,Medium,70,Mitigation,Microsoft Windows SMBv1 Protocol Enabled,"Microsoft Windows SMBv1 Protocol Enabled.
+  (Exemple fictif généré pour Priora.)",,1.3.6.1.4.1.25623.1.0.990075,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T23:13:53+01:00,ed1970b9-81d3-4f17-bacd-c8264e30bb20,Successful exploitation may compromise the host.,Disable the SMBv1 protocol.,,,"Details:
+Microsoft Windows SMBv1 Protocol Enabled
+(OID: 1.3.6.1.4.1.25623.1.0.990075)
+",,,,,,
+198.51.100.61,ard-legacy-01.ardoise.example,3389,tcp,4.8,Medium,75,Mitigation,Microsoft Remote Desktop Protocol (RDP) Network Level Authentication (NLA) Missing,"Microsoft Remote Desktop Protocol (RDP) Network Level Authentication (NLA) Missing.
+  (Exemple fictif généré pour Priora.)",,1.3.6.1.4.1.25623.1.0.990069,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T23:14:29+01:00,66d2d668-e5eb-48dd-9cf1-1826d41cc592,Successful exploitation may compromise the host.,Enable Network Level Authentication (NLA).,,,"Details:
+Microsoft Remote Desktop Protocol (RDP) Network Level Authentication (NLA) Missing
+(OID: 1.3.6.1.4.1.25623.1.0.990069)
+",,,,,,
+198.51.100.61,ard-legacy-01.ardoise.example,443,tcp,4.3,Medium,80,Mitigation,SSL/TLS: Deprecated TLSv1.0 and TLSv1.1 Protocol Detection,"SSL/TLS: Deprecated TLSv1.0 and TLSv1.1 Protocol Detection.
+  (Exemple fictif généré pour Priora.)","The host is vulnerable according to: CVE-2011-3389, CVE-2015-0204.
+",1.3.6.1.4.1.25623.1.0.990087,"CVE-2011-3389,CVE-2015-0204",0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T23:15:55+01:00,2aac0dac-2ee9-43d4-b2f1-1fb7b3df4c90,Successful exploitation may compromise the host.,Disable TLSv1.0 and TLSv1.1 and enable TLSv1.2+.,,,"Details:
+SSL/TLS: Deprecated TLSv1.0 and TLSv1.1 Protocol Detection
+(OID: 1.3.6.1.4.1.25623.1.0.990087)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+198.51.100.61,ard-legacy-01.ardoise.example,443,tcp,7.5,High,80,Mitigation,SSL/TLS: Report Vulnerable Cipher Suites for HTTPS,"SSL/TLS: Report Vulnerable Cipher Suites for HTTPS.
+  (Exemple fictif généré pour Priora.)","'Vulnerable' cipher suites accepted by this service via the TLSv1.2 protocol:
+
+TLS_RSA_WITH_3DES_EDE_CBC_SHA (SWEET32)
+",1.3.6.1.4.1.25623.1.0.990082,CVE-2016-2183,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T23:17:18+01:00,a6ea3cc6-e45b-41b9-b28e-7056eb0ff615,Successful exploitation may compromise the host.,"Disable 64-bit block ciphers (3DES, IDEA).",,,"Details:
+SSL/TLS: Report Vulnerable Cipher Suites for HTTPS
+(OID: 1.3.6.1.4.1.25623.1.0.990082)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+198.51.100.61,ard-legacy-01.ardoise.example,,,2.6,Low,98,Mitigation,TCP Timestamps Information Disclosure,"TCP Timestamps Information Disclosure.
+  (Exemple fictif généré pour Priora.)","It was detected that the host implements RFC1323/RFC7323.
+
+Packet 1: 1912048204
+Packet 2: 1912049513
+",1.3.6.1.4.1.25623.1.0.990083,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T23:17:47+01:00,6ebd0f7a-8c58-4e62-9c43-27bdb9458737,Successful exploitation may compromise the host.,Disable TCP timestamps (net.ipv4.tcp_timestamps = 0).,,,"Details:
+TCP Timestamps Information Disclosure
+(OID: 1.3.6.1.4.1.25623.1.0.990083)
+",,,,,,
+198.51.100.61,ard-legacy-01.ardoise.example,,,0.0,Log,70,,Traceroute,"Traceroute.
+  (Exemple fictif généré pour Priora.)",,1.3.6.1.4.1.25623.1.0.990045,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T23:18:03+01:00,3c511a84-5706-45bb-bfe4-2b7eb7601806,,,,,"Details:
+Traceroute
+(OID: 1.3.6.1.4.1.25623.1.0.990045)
+",,,,,,
+198.51.100.61,ard-legacy-01.ardoise.example,,,0.0,Log,80,,CPE Inventory,"CPE Inventory.
+  (Exemple fictif généré pour Priora.)",,1.3.6.1.4.1.25623.1.0.990042,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T23:18:28+01:00,29e35e98-1cbf-452d-b24d-659e278b4dec,,,,,"Details:
+CPE Inventory
+(OID: 1.3.6.1.4.1.25623.1.0.990042)
+",,,,,,
+198.51.100.70,ard-cam-01.ardoise.example,80,tcp,9.0,High,75,Mitigation,HTTP Brute Force Logins With Default Credentials Reporting,"HTTP Brute Force Logins With Default Credentials Reporting.
+  (Exemple fictif généré pour Priora.)","It was possible to login with the following credentials (<User>:<Password>)
+
+admin:admin
+",1.3.6.1.4.1.25623.1.0.990022,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T23:19:00+01:00,5e1d79a8-49e7-458d-906f-3cc75954a697,Successful exploitation may compromise the host.,Change the password as soon as possible.,,,"Details:
+HTTP Brute Force Logins With Default Credentials Reporting
+(OID: 1.3.6.1.4.1.25623.1.0.990022)
+",,,,,,
+198.51.100.70,ard-cam-01.ardoise.example,23,tcp,4.8,Medium,70,Mitigation,Telnet Unencrypted Cleartext Login,"Telnet Unencrypted Cleartext Login.
+  (Exemple fictif généré pour Priora.)",,1.3.6.1.4.1.25623.1.0.990085,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T23:19:41+01:00,3e82a60e-8bbb-4cfa-9faa-a0ef26f602f4,Successful exploitation may compromise the host.,Replace Telnet with a protocol like SSH which supports encrypted connections.,,,"Details:
+Telnet Unencrypted Cleartext Login
+(OID: 1.3.6.1.4.1.25623.1.0.990085)
+",,,,,,
+198.51.100.70,ard-cam-01.ardoise.example,161,udp,7.5,High,75,Workaround,Report default community names of the SNMP Agent,"Report default community names of the SNMP Agent.
+  (Exemple fictif généré pour Priora.)","SNMP Agent responded as expected when using the following community name:
+
+public
+",1.3.6.1.4.1.25623.1.0.990077,CVE-1999-0517,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T23:19:50+01:00,2034ebe9-0927-48f4-a115-e856fa2cc017,Successful exploitation may compromise the host.,Disable the SNMP service or change the default community names.,,,"Details:
+Report default community names of the SNMP Agent
+(OID: 1.3.6.1.4.1.25623.1.0.990077)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+198.51.100.70,ard-cam-01.ardoise.example,443,tcp,7.5,High,98,VendorFix,OpenSSL Heartbeat Information Disclosure (Heartbleed),"OpenSSL Heartbeat Information Disclosure (Heartbleed).
+  (Exemple fictif généré pour Priora.)","Installed version: 1.0.1e
+Fixed version:     1.0.1g
+Installation
+path / port:       443/tcp
+",1.3.6.1.4.1.25623.1.0.990032,CVE-2014-0160,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T23:19:57+01:00,7eb90bf2-34a7-4c0b-9d70-4280a114a047,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+OpenSSL Heartbeat Information Disclosure (Heartbleed)
+(OID: 1.3.6.1.4.1.25623.1.0.990032)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+198.51.100.70,ard-cam-01.ardoise.example,80,tcp,4.8,Medium,80,Workaround,Cleartext Transmission of Sensitive Information via HTTP,"Cleartext Transmission of Sensitive Information via HTTP.
+  (Exemple fictif généré pour Priora.)","The following input fields were identified (URL:input name):
+
+http://host/login:password
+",1.3.6.1.4.1.25623.1.0.990034,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T23:21:13+01:00,eaefa930-9436-4069-8f4a-17517db08c14,Successful exploitation may compromise the host.,Enforce the transmission of sensitive data via an encrypted SSL/TLS connection.,,,"Details:
+Cleartext Transmission of Sensitive Information via HTTP
+(OID: 1.3.6.1.4.1.25623.1.0.990034)
+",,,,,,
+198.51.100.70,ard-cam-01.ardoise.example,,,2.1,Low,98,Mitigation,ICMP Timestamp Reply Information Disclosure,"ICMP Timestamp Reply Information Disclosure.
+  (Exemple fictif généré pour Priora.)","The host is vulnerable according to: CVE-1999-0524.
+",1.3.6.1.4.1.25623.1.0.990036,CVE-1999-0524,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T23:22:35+01:00,556e6ffa-e52f-4c87-b94a-b24ad9c9c109,Successful exploitation may compromise the host.,Disable ICMP timestamp responses.,,,"Details:
+ICMP Timestamp Reply Information Disclosure
+(OID: 1.3.6.1.4.1.25623.1.0.990036)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+198.51.100.70,ard-cam-01.ardoise.example,443,tcp,0.0,Log,80,,Services,"Services.
+  (Exemple fictif généré pour Priora.)",,1.3.6.1.4.1.25623.1.0.990044,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T23:22:48+01:00,3dcfc174-8a61-4a22-9d8e-87be389f4c81,,,,,"Details:
+Services
+(OID: 1.3.6.1.4.1.25623.1.0.990044)
+",,,,,,
+198.51.100.70,ard-cam-01.ardoise.example,,,0.0,Log,70,,Traceroute,"Traceroute.
+  (Exemple fictif généré pour Priora.)",,1.3.6.1.4.1.25623.1.0.990045,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T23:24:06+01:00,ed1acdb2-9558-4450-8a74-dc156ccabfba,,,,,"Details:
+Traceroute
+(OID: 1.3.6.1.4.1.25623.1.0.990045)
+",,,,,,
+198.51.100.99,,22,tcp,9.0,High,98,Mitigation,SSH Brute Force Logins With Default Credentials Reporting,"SSH Brute Force Logins With Default Credentials Reporting.
+  (Exemple fictif généré pour Priora.)","It was possible to login with the following credentials <User>:<Password>
+
+root:root
+",1.3.6.1.4.1.25623.1.0.990023,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T23:24:36+01:00,ca5d8fa8-2975-49af-9b13-1fea45d8f450,Successful exploitation may compromise the host.,Change the password as soon as possible.,,,"Details:
+SSH Brute Force Logins With Default Credentials Reporting
+(OID: 1.3.6.1.4.1.25623.1.0.990023)
+",,,,,,
+198.51.100.99,,22,tcp,8.1,High,97,VendorFix,OpenSSH 8.5p1 - 9.7p1 Signal Handler Race Condition RCE (regreSSHion),"OpenSSH 8.5p1 - 9.7p1 Signal Handler Race Condition RCE (regreSSHion).
+  (Exemple fictif généré pour Priora.)","Installed version: 8.9p1
+Fixed version:     9.8p1
+Installation
+path / port:       22/tcp
+",1.3.6.1.4.1.25623.1.0.990070,CVE-2024-6387,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T23:25:08+01:00,8e0670a4-a979-4ede-8f0a-9a4bb443e4d9,Successful exploitation may compromise the host.,Update to the latest version provided by the vendor.,,,"Details:
+OpenSSH 8.5p1 - 9.7p1 Signal Handler Race Condition RCE (regreSSHion)
+(OID: 1.3.6.1.4.1.25623.1.0.990070)
+",,,"CB-K00/0000,DFN-CERT-0000-0000",,0.5,0.9
+198.51.100.99,,22,tcp,4.3,Medium,97,Mitigation,Weak Encryption Algorithm(s) Supported (SSH),"Weak Encryption Algorithm(s) Supported (SSH).
+  (Exemple fictif généré pour Priora.)","The remote SSH server supports the following weak client-to-server encryption algorithm(s):
+
+aes128-cbc
+aes256-cbc
+",1.3.6.1.4.1.25623.1.0.990080,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T23:26:25+01:00,6ed21ce9-da50-40a8-8d87-1a6224c7c4f6,Successful exploitation may compromise the host.,Disable the reported weak encryption algorithm(s).,,,"Details:
+Weak Encryption Algorithm(s) Supported (SSH)
+(OID: 1.3.6.1.4.1.25623.1.0.990080)
+",,,,,,
+198.51.100.99,,,,2.6,Low,70,Mitigation,TCP Timestamps Information Disclosure,"TCP Timestamps Information Disclosure.
+  (Exemple fictif généré pour Priora.)","It was detected that the host implements RFC1323/RFC7323.
+
+Packet 1: 1912048204
+Packet 2: 1912049513
+",1.3.6.1.4.1.25623.1.0.990083,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T23:27:42+01:00,c05451be-ff99-4b0f-94a9-761704cddc54,Successful exploitation may compromise the host.,Disable TCP timestamps (net.ipv4.tcp_timestamps = 0).,,,"Details:
+TCP Timestamps Information Disclosure
+(OID: 1.3.6.1.4.1.25623.1.0.990083)
+",,,,,,
+198.51.100.99,,443,tcp,0.0,Log,75,,Services,"Services.
+  (Exemple fictif généré pour Priora.)",,1.3.6.1.4.1.25623.1.0.990044,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T23:27:54+01:00,9b019188-12c9-4e99-97a4-8159f598e8e4,,,,,"Details:
+Services
+(OID: 1.3.6.1.4.1.25623.1.0.990044)
+",,,,,,
+198.51.100.99,,,,0.0,Log,80,,Traceroute,"Traceroute.
+  (Exemple fictif généré pour Priora.)",,1.3.6.1.4.1.25623.1.0.990045,,0c5ebdb4-de61-4b00-bf81-845e3af49730,Ardoise - Scan mensuel novembre 2026,2026-11-18T23:28:00+01:00,93166957-f23c-440c-bb50-9340ba81feca,,,,,"Details:
+Traceroute
+(OID: 1.3.6.1.4.1.25623.1.0.990045)
+",,,,,,

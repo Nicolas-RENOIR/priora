@@ -1,0 +1,21 @@
+host,role,criticality
+192.0.2.10,Pare-feu périmétrique,3
+192.0.2.11,Passerelle VPN,3
+192.0.2.20,Site web public,2
+192.0.2.21,Site web e-commerce (Windows),3
+192.0.2.25,Messagerie Exchange,3
+192.0.2.30,Transfert de fichiers partenaires,2
+192.0.2.40,Reverse proxy,2
+198.51.100.5,Contrôleur de domaine,3
+198.51.100.6,Contrôleur de domaine,3
+198.51.100.10,ERP (Tomcat / Java),3
+198.51.100.11,Base de données,3
+198.51.100.20,Serveur de fichiers,2
+198.51.100.21,Serveur d'impression,1
+198.51.100.30,Wiki interne,2
+198.51.100.31,Intégration continue,2
+198.51.100.40,Supervision,1
+198.51.100.50,Bureau à distance,2
+198.51.100.60,Laboratoire de tests,1
+198.51.100.61,Application historique (Windows 2008),1
+198.51.100.70,Enregistreur vidéosurveillance,1

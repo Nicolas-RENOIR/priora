@@ -1,0 +1,27 @@
+# Lancement : docker compose up   ->  http://localhost:8501
+# Rapport d'exemple : docker compose run --rm app priora report --samples
+name: priora
+services:
+  app:
+    build: .
+    image: priora:local
+    ports:
+      # Exposé uniquement sur la machine locale (vos données de scan restent locales)
+      - "127.0.0.1:8501:8501"
+    environment:
+      # 1 = ne jamais télécharger KEV/EPSS (cache puis copies embarquées)
+      PRIORA_OFFLINE: "${PRIORA_OFFLINE:-0}"
+    volumes:
+      # Cache des flux KEV / EPSS (persiste entre les redémarrages)
+      - priora-cache:/var/cache/priora
+      # Politique et correspondances CSV mappé : modifiables depuis l'hôte et l'interface
+      - ./config:/app/config
+      # Vos exports à traiter en ligne de commande (lecture seule)
+      - ./imports:/app/imports:ro
+      # Rapports générés
+      - ./reports:/app/reports
+      - ./docs:/app/docs
+    restart: unless-stopped
+
+volumes:
+  priora-cache:
